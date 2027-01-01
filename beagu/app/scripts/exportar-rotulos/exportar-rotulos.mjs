@@ -92,14 +92,9 @@ for (const j of jobs) console.log(`  ${j.id}  ←  «${j.nombre}» (${j.doc.dur}
 if (O.lista) process.exit(0);
 
 /* ---------- compilar la página con el Vite de la app ---------- */
-const DIST = fs.mkdtempSync(path.join(os.tmpdir(), 'beagu-rotulos-'));
-const { build } = await import('vite');
-await build({
-  configFile: false, root: AQUI, base: './', logLevel: 'error', publicDir: false,
-  resolve: { alias: { '@app': path.join(APP, 'src') } },
-  esbuild: { jsx: 'automatic', jsxImportSource: 'preact' },
-  build: { outDir: DIST, emptyOutDir: true, rollupOptions: { input: path.join(AQUI, 'exportar.html') } },
-});
+// en la app instalada la página ya viene compilada en listo/ (instalador/prepara.mjs); desde el código se compila cada vez
+const LISTO = path.join(AQUI, 'listo'), hecha = fs.existsSync(path.join(LISTO, 'exportar.html')), DIST = hecha ? LISTO : fs.mkdtempSync(path.join(os.tmpdir(), 'beagu-rotulos-'));
+if (!hecha) await (await import('./compila.mjs')).compila(DIST);
 
 /* ---------- limpiar lo que dejó una exportación anterior de estos mismos rótulos ---------- */
 if (FORMATO === 'mov') { fs.mkdirSync(SALIDA, { recursive: true }); for (const j of jobs) { const f = path.join(SALIDA, j.id + '.mov'); if (fs.existsSync(f)) { fs.rmSync(f + '.anterior', { force: true }); fs.renameSync(f, f + '.anterior'); } } } // se rehace con el mismo nombre (DaVinci lo reenlaza solo); la versión anterior se quita al acabar
@@ -124,7 +119,7 @@ async function salir(code) {
   if (movs) await movs.cerrar(); // lo que estuviera a medias se borra
   if (FORMATO === 'mov') for (const j of jobs) { const f = path.join(SALIDA, j.id + '.mov'), a = f + '.anterior'; try { if (fs.existsSync(a)) { if (fs.existsSync(f)) fs.rmSync(a); else fs.renameSync(a, f); } } catch (e) { console.error(`No he podido quitar ${a}: ${e.message}`); } }
   setTimeout(() => {
-    for (const d of [DIST, ...perfiles]) try { fs.rmSync(d, { recursive: true, force: true }); } catch (e) { /* lo limpia el sistema */ }
+    for (const d of [...(hecha ? [] : [DIST]), ...perfiles]) try { fs.rmSync(d, { recursive: true, force: true }); } catch (e) { /* lo limpia el sistema */ }
     process.exit(code);
   }, 800);
 }
