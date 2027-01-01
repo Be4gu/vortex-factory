@@ -9,6 +9,7 @@ Vortex Factory va con la licencia AGPL 3 (`LICENSE`). Dentro lleva trabajo de ot
 | Node.js | OpenJS Foundation y colaboradores | MIT y otras (`node.txt`) |
 | Preact y Signals | Jason Miller y colaboradores | MIT (`web.txt`) |
 | Lucide (iconos) | Lucide Contributors | ISC (`web.txt`) |
+| La marca de GitHub, en la página (Octicons) | GitHub Inc. | MIT (`web.txt`) |
 | mp4-muxer | Vanilagy | MIT (`web.txt`) |
 | JSZip | Stuart Knightley y colaboradores | MIT |
 | Playwright | Microsoft | Apache 2.0 (`apache.txt`) |

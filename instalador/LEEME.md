@@ -11,6 +11,7 @@
 - **Si encuentra algo personal, se para** y dice en qué archivo. Lo que busca está en `datos/lo que no se publica.txt`, fuera de git: la lista también es personal. Sin ese archivo solo busca claves y correos.
 - **Versión:** la de `app/package.json`. Hay que subirla antes de publicar otra.
 - **Para GitHub:** con `--repo=quien/nombre`, la página enlaza al instalador de la última versión publicada allí y al código. Con `--web=https://direccion` sale la imagen al compartir el enlace.
+- **Publicar otra versión:** subir la versión, preparar con `--repo` y `--web`, guardar `salida/codigo/` en el repositorio público, crear allí la versión con el `.exe` y su `.sha256.txt`, y publicar `salida/web/`. En ese orden: la página enlaza a la última versión publicada.
 - **Logo:** en `logo/`. Si cambia, `node instalador/iconos.mjs` rehace los iconos de la app, del instalador y de la web. Después, `npm run build` en las dos partes y volver a ejecutar `Crear icono en el escritorio.ps1`: Windows y el navegador recuerdan el dibujo viejo por el nombre del archivo, y así cada logo lleva el suyo.
 - **Licencias:** `textos/LICENCIAS.md` y `licencias/`. Si se añade algo de otros, hay que apuntarlo.
 
