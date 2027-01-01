@@ -1,0 +1,26 @@
+{
+  "name": "beagu-studio",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vite build --mode claude",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "playwright test",
+    "test:actualizar-referencias": "playwright test --update-snapshots",
+    "rotulos": "node scripts/exportar-rotulos/exportar-rotulos.mjs",
+    "conector": "tar --format=zip -cf \"conector/Conector Beagu Studio.mcpb\" -C conector manifest.json server/index.js server/sujeto.py icon.png kit-de-marca.json kits-de-marca/principal.json kits-de-marca/burbujas.json fuentes/Anton-Regular.ttf fuentes/BricolageGrotesque-Bold.ttf fuentes/BricolageGrotesque-ExtraBold.ttf fuentes/IBMPlexMono-Medium.ttf fuentes/IBMPlexMono-SemiBold.ttf fuentes/Nunito-Bold.ttf fuentes/Nunito-ExtraBold.ttf fuentes/Nunito-Black.ttf fuentes/OFL-BricolageGrotesque.txt fuentes/OFL-IBMPlexMono.txt fuentes/OFL-Nunito.txt"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vite-plugin-singlefile": "2.3.4"
+  },
+  "dependencies": {
+    "@preact/signals": "2.11.3",
+    "lucide-preact": "0.577.0",
+    "mp4-muxer": "5.2.1",
+    "preact": "10.29.8"
+  }
+}

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-*/
+test-results/
+/datos/
+/node/
+/instalador/salida/
+/beagu/app/medios/
+/beagu/app/biblioteca/
+/beagu/app/copias/
+/beagu/app/inbox/
+/beagu/app/exportados/
+/beagu/app/herramientas/
+/beagu/app/revision/
+/beagu/app/ajustes.json
+/beagu/app/musica/*
+!/beagu/app/musica/LEEME.txt

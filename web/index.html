@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vortex Factory</title>
+<meta name="description" content="App gratis para Windows que te acompaña de la idea al vídeo: planificas en una pizarra, revisas lo que has grabado y lo montas. Tus vídeos no salen de tu ordenador.">
+<meta property="og:title" content="Vortex Factory">
+<meta property="og:description" content="Planifica, revisa y monta tus vídeos en una sola app para Windows. Gratis y de código abierto.">
+<meta property="og:image" content="img/portada.png">
+<meta name="theme-color" content="#0A1A1F">
+<link rel="icon" href="img/icono-pequeno.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Bricolage;src:url(fuentes/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Figtree;src:url(fuentes/figtree-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Figtree;src:url(fuentes/figtree-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:dark;--fondo:#0A1A1F;--hoja:#10262D;--tinta:#E6F3F5;--suave:#A3BCC4;--cian:#6FE7F2;--claro:#A9F1F8;--sobre:#06262E;--linea:#2F5560;--sol:#FFD978}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:400 17px/1.6 Figtree,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block;height:auto}
+h1,h2,h3{font-family:Bricolage,"Segoe UI",sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.06;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,48px)}
+h3{font-size:clamp(20px,2vw,24px);line-height:1.2}
+p{margin:0;text-wrap:pretty}
+a{color:var(--cian);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--claro);outline-offset:3px;border-radius:6px}
+.banda{padding:clamp(56px,8vw,120px) max(5vw,18px)}
+.dentro{max-width:1240px;margin-inline:auto}
+
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--fondo) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid #ffffff12}
+header .dentro{display:flex;align-items:center;gap:28px;padding:12px max(5vw,18px);max-width:calc(1240px + 10vw)}
+.marca{display:flex;align-items:center;gap:11px;font:800 20px/1 Bricolage,sans-serif;letter-spacing:-.01em;color:var(--tinta);text-decoration:none;margin-right:auto}
+.marca img{width:34px}
+header nav{display:flex;gap:26px}
+header nav a{color:var(--suave);text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}
+header nav a:hover{color:var(--tinta)}
+
+.boton{display:inline-flex;align-items:center;min-height:52px;padding:12px 26px;border-radius:12px;background:var(--cian);color:var(--sobre);font-weight:600;font-size:18px;text-decoration:none;transition:background .15s}
+.boton:hover{background:var(--claro)}
+header .boton{min-height:44px;padding:8px 18px;font-size:16px}
+
+.portada{position:relative;isolation:isolate;padding:clamp(48px,7vw,96px) max(5vw,18px) 0;overflow:clip}
+.portada .texto{max-width:660px}
+h1{font-size:clamp(40px,6.2vw,80px)}
+.portada .texto>p{font-size:clamp(18px,1.6vw,21px);color:var(--suave);margin-top:22px;max-width:56ch}
+.descarga{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:32px}
+.descarga small{font-size:15px;color:var(--suave);line-height:1.45}
+.vortice{position:absolute;z-index:-1;width:clamp(460px,66vw,1060px);max-width:none;right:clamp(-420px,-20vw,-120px);top:clamp(-150px,-7vw,-40px)}
+.vortice img{width:100%;animation:gira 90s linear infinite}
+@keyframes gira{to{transform:rotate(-360deg)}}
+.pantalla{border-radius:14px;box-shadow:0 0 0 1px #ffffff1f,0 40px 90px -20px #000c}
+.portada .pantalla{margin-top:clamp(44px,6vw,84px);border-radius:16px 16px 0 0;width:100%}
+
+#como{overflow:clip}
+.paso{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(28px,5vw,76px);align-items:center}
+.paso+.paso{margin-top:clamp(72px,9vw,140px)}
+.paso.vuelta{grid-template-columns:minmax(0,8fr) minmax(0,5fr)}
+.paso.vuelta .texto{order:2}
+.paso h2+p{margin-top:18px}
+.paso p{color:var(--suave)}
+.paso ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+.paso li{padding-left:28px;position:relative}
+.paso li::before{content:"";position:absolute;left:2px;top:.52em;width:12px;height:7px;border:solid var(--cian);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.escena{background:linear-gradient(#2A6F80,#14414E);border-radius:20px;display:flex;justify-content:center;padding:clamp(26px,4vw,52px) 20px 0;overflow:clip}
+.escena video{width:min(300px,78%);border-radius:24px 24px 0 0;box-shadow:0 0 0 8px #071318,0 30px 60px #0008}
+
+.tuyo{background:var(--cian);color:var(--sobre)}
+.tuyo .dentro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(32px,6vw,90px)}
+.tuyo h2{font-size:clamp(34px,5vw,62px)}
+.tuyo h3{margin-bottom:6px}
+.tuyo .lista{display:grid;gap:26px}
+.tuyo p{font-size:18px}
+
+.hace{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,90px);margin:44px 0 0}
+.hace div{border-top:1px solid var(--linea);padding:22px 0 26px}
+.hace dt{font:800 21px/1.25 Bricolage,sans-serif}
+.hace dd{margin:8px 0 0;color:var(--suave)}
+
+.instala{background:var(--hoja)}
+.instala ol{list-style:none;counter-reset:n;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(28px,4vw,60px)}
+.instala li{counter-increment:n}
+.instala li::before{content:counter(n);font:800 56px/1 Bricolage,sans-serif;color:var(--cian);display:block;margin-bottom:14px}
+.instala li p{color:var(--suave);margin-top:8px}
+.huella{margin-top:44px;padding-top:24px;border-top:1px solid var(--linea);color:var(--suave);font-size:15px}
+code{font:14px/1.5 "Cascadia Mono",Consolas,monospace;color:var(--tinta);overflow-wrap:anywhere}
+
+.dudas .dentro{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px clamp(32px,6vw,90px)}
+details{border-bottom:1px solid var(--linea)}
+details:first-child{border-top:1px solid var(--linea)}
+summary{cursor:pointer;list-style:none;font-weight:600;font-size:19px;padding:18px 44px 18px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:24px;width:10px;height:10px;border:solid var(--cian);border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .15s}
+details[open] summary::after{transform:translateY(5px) rotate(-135deg)}
+details p{color:var(--suave);padding:0 44px 22px 0;max-width:66ch}
+
+.cierre{position:relative;isolation:isolate;overflow:clip;text-align:center;background:linear-gradient(var(--fondo),#0F3944)}
+.cierre h2{font-size:clamp(34px,5.4vw,68px);max-width:15ch;margin-inline:auto}
+.cierre .boton{margin-top:34px}
+.cierre small{display:block;margin-top:16px;color:var(--suave);font-size:15px}
+.cierre img{position:absolute;z-index:-1;width:min(900px,150vw);max-width:none;left:50%;top:50%;translate:-50% -50%;opacity:.13}
+footer{background:#071318;color:var(--suave);font-size:15px;padding:36px max(5vw,18px)}
+footer .dentro{display:flex;flex-wrap:wrap;gap:12px 34px}
+footer p{flex:1 1 420px}
+
+@media (max-width:900px){
+  .paso,.paso.vuelta,.tuyo .dentro,.dudas .dentro,.instala ol{grid-template-columns:minmax(0,1fr)}
+  .paso.vuelta .texto{order:0}
+  header nav{display:none}
+  .vortice{width:560px;right:-300px;top:-130px;opacity:.2}
+  .portada .pantalla{width:170%;max-width:none}
+}
+@media (max-width:620px){.hace{grid-template-columns:minmax(0,1fr)}header .boton{padding:8px 14px}.descarga .boton{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vortice img{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="dentro">
+  <a class="marca" href="#arriba"><img src="img/remolino-oscuro.svg" alt="" width="34" height="34">Vortex Factory</a>
+  <nav aria-label="Secciones"><a href="#como">Cómo funciona</a><a href="#necesitas">Qué necesitas</a><a href="#dudas">Dudas</a></nav>
+  <a class="boton" href="{{descarga}}">Descargar</a>
+</div></header>
+
+<main id="arriba">
+<section class="portada">
+  <div class="vortice" aria-hidden="true"><img src="img/remolino-oscuro.svg" alt="" width="1060" height="1060"></div>
+  <div class="dentro">
+    <div class="texto">
+      <h1>Tus vídeos, de la idea al montaje</h1>
+      <p>Planificas en una pizarra, revisas lo que has grabado y sales con el vídeo montado. Todo en una app para Windows, gratis y de código abierto.</p>
+      <div class="descarga"><a class="boton" href="{{descarga}}">Descargar para Windows</a><small>Versión {{version}} · {{mb}} MB<br>Windows 10 y 11 de 64 bits</small></div>
+    </div>
+    <img class="pantalla" src="img/pizarra.webp" width="1800" height="1075" alt="La pizarra: una nota sobre el canal y una receta, unidas a un encargo, y al lado las cinco ideas que ha propuesto Claude, cada una con su botón de aprobar.">
+  </div>
+</section>
+
+<section class="banda" id="como"><div class="dentro">
+  <article class="paso">
+    <div class="texto">
+      <h2>Piensas el vídeo en una pizarra</h2>
+      <p>Unes tus notas con lo que quieres pedir y Claude te propone ideas y guiones. Antes de empezar te cuenta qué ha entendido y espera a que le digas «Adelante».</p>
+      <ul><li>Apruebas o descartas idea por idea.</li><li>Las reglas de cada guion están en una nota que puedes cambiar.</li><li>Tus notas son archivos de texto. Si usas Obsidian, valen las que ya tienes.</li></ul>
+    </div>
+    <img class="pantalla" src="img/idea.webp" width="1800" height="1074" loading="lazy" alt="Las ideas abiertas en una ventana, en modo claro: de cada una, la miniatura, qué pasa y en qué se apoya.">
+  </article>
+  <article class="paso vuelta">
+    <div class="texto">
+      <h2>Encuentras lo bueno de lo grabado</h2>
+      <p>La app separa tus brutos por planos y pasa a texto lo que dices. Lo lees en vez de volver a verlo todo.</p>
+      <ul><li>Buscas una frase y vas a ese momento.</li><li>Marcas el trozo que tiene que salir y sale siempre.</li><li>Los originales no se tocan.</li></ul>
+    </div>
+    <img class="pantalla" src="img/brutos.webp" width="1800" height="1060" loading="lazy" alt="Lo grabado en una salida, plano a plano, con lo que se dice en cada uno. Hay un trozo elegido de una cascada.">
+  </article>
+  <article class="paso">
+    <div class="texto">
+      <h2>Sales con el vídeo montado</h2>
+      <p>Del guion aprobado sale un short o un vídeo largo, con subtítulos, rótulos con tus colores y el sonido igualado. Si algo no te convence, lo pides con tus palabras.</p>
+      <ul><li>Los cortes caen en los silencios, no en mitad de una palabra.</li><li>Los vídeos largos llevan también tu música y tus efectos.</li><li>Te llevas un MP4 o sigues en DaVinci Resolve.</li></ul>
+    </div>
+    <div class="escena"><video src="img/short.mp4" poster="img/short.webp" width="540" height="960" muted loop playsinline preload="metadata" aria-label="Un short de muestra: alguien cruza un puente y llega a una cascada, con rótulo y subtítulos."></video></div>
+  </article>
+  <article class="paso vuelta">
+    <div class="texto">
+      <h2>Y la miniatura, sin otra app</h2>
+      <p>Eliges una plantilla, sueltas tu foto y cambias el texto. Quitar el fondo también funciona sin internet.</p>
+      <ul><li>Haces variantes para comparar.</li><li>Los colores salen de la marca de tu canal.</li></ul>
+    </div>
+    <img class="pantalla" src="img/miniaturas.webp" width="1800" height="1060" loading="lazy" alt="El editor de miniaturas, con una persona en una cumbre y el texto «Llegué arriba».">
+  </article>
+</div></section>
+
+<section class="banda tuyo"><div class="dentro">
+  <h2>Tus vídeos no se suben a ninguna parte</h2>
+  <div class="lista">
+    <div><h3>Lo que se queda en tu ordenador</h3><p>Los vídeos, el sonido, las miniaturas y los proyectos. La transcripción y el montaje se hacen ahí mismo.</p></div>
+    <div><h3>Lo que le llega a Claude</h3><p>Las notas que unes, el texto de lo que dices y algunos fotogramas en pequeño, con tu propia cuenta. Lo que parece privado se queda fuera.</p></div>
+    <div><h3>Lo que nos llega a nosotros</h3><p>Nada. No hay cuenta, ni anuncios, ni estadísticas de uso.</p></div>
+  </div>
+</div></section>
+
+<section class="banda" id="necesitas"><div class="dentro">
+  <h2>Qué necesitas</h2>
+  <dl class="hace">
+    <div><dt>Windows 10 u 11</dt><dd>De 64 bits, con Edge, Chrome o Brave. La app abre su ventana con uno de ellos.</dd></div>
+    <div><dt>Claude Code, con tu cuenta</dt><dd>Es lo que escribe los guiones y decide el montaje. Va con los planes de pago de Claude o con una clave de API. <a href="https://code.claude.com/docs/en/setup">Cómo instalarlo</a></dd></div>
+    <div><dt>Unos programas que baja la app</dt><dd>El motor de vídeo, el análisis de imagen y la transcripción. Te los ofrece la primera vez: unos 700 MB con el modelo ligero y 3,3 GB con el más preciso.</dd></div>
+    <div><dt>DaVinci Resolve, solo si quieres</dt><dd>Para terminar allí un vídeo largo, con los cortes, los rótulos y la música ya colocados.</dd></div>
+  </dl>
+</div></section>
+
+<section class="banda instala"><div class="dentro">
+  <h2>Cómo se instala</h2>
+  <ol>
+    <li><h3>Descarga y abre el instalador</h3><p>No pide permisos de administrador y se quita como cualquier otra app.</p></li>
+    <li><h3>Si Windows avisa, continúa</h3><p>El instalador no lleva firma digital, que se paga cada año. En el aviso azul, pulsa «Más información» y «Ejecutar de todas formas».</p></li>
+    <li><h3>Dile cómo se llama tu canal</h3><p>Eliges dónde guardar las notas y los vídeos, y la app te deja preparado el primer encargo.</p></li>
+  </ol>
+  <p class="huella">Para comprobar que tienes el original, compara su huella SHA-256 con esta: <code>{{sha}}</code></p>
+</div></section>
+
+<section class="banda dudas" id="dudas"><div class="dentro">
+  <h2>Dudas</h2>
+  <div>
+    <details open><summary>¿Cuánto cuesta?</summary><p>Vortex Factory es gratis y no tiene versión de pago. Lo único que puede costarte es tu cuenta de Claude, que contratas tú con Anthropic.</p></details>
+    <details><summary>¿Sirve de algo sin Claude?</summary><p>Sí. Puedes separar y transcribir tus brutos, marcar los trozos buenos y hacer miniaturas. Lo que no tendrás son las ideas, los guiones y el montaje automático.</p></details>
+    <details><summary>¿Puedo usar ChatGPT u otra IA?</summary><p>Todavía no. De momento solo funciona con Claude.</p></details>
+    <details><summary>¿Hay versión para Mac o para el móvil?</summary><p>No. Está hecha para Windows.</p></details>
+    <details><summary>¿Qué ordenador hace falta?</summary><p>Uno que mueva bien tus vídeos. Con una tarjeta NVIDIA la transcripción va mucho más rápido, pero no es obligatoria.</p></details>
+    <details><summary>¿Cómo la pongo al día o la quito?</summary><p>Para ponerla al día, pasa el instalador nuevo por encima: tus pizarras y tus ajustes se quedan. Para quitarla, ve a Configuración › Aplicaciones. Tus notas y tus vídeos no se borran.</p></details>
+  </div>
+</div></section>
+
+<section class="banda cierre"><img src="img/remolino-oscuro.svg" alt="" width="900" height="900" loading="lazy">
+  <h2>El próximo vídeo puede empezar hoy</h2>
+  <a class="boton" href="{{descarga}}">Descargar para Windows</a><small>Gratis · Versión {{version}} · {{mb}} MB</small>
+</section>
+</main>
+
+<footer><div class="dentro">
+  <p>Vortex Factory es software libre, con licencia AGPL 3. No es un producto de Anthropic ni de Blackmagic Design. Las capturas son de un canal inventado.</p>
+  <!--codigo--><a href="{{codigo}}">Código fuente</a><!--/codigo-->
+</div></footer>
+<script>
+{ // el short solo se mueve cuando se ve, y nunca si se ha pedido menos movimiento
+  const v = document.querySelector('video'), quieto = matchMedia('(prefers-reduced-motion:reduce)');
+  if (quieto.matches) v.controls = true;
+  else new IntersectionObserver(l => { for (const e of l) e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: .3 }).observe(v);
+}
+</script>
+</body>
+</html>

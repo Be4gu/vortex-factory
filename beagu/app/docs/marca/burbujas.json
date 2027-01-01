@@ -1,0 +1,146 @@
+{
+  "id": "burbujas",
+  "nombre": "Burbujas",
+  "usuario": "@micanal",
+  "plataforma": "TikTok (también Reels y Shorts), 1080×1920",
+  "referencia": "el estilo «Burbujas»: mensajes de chat, para vídeos verticales",
+  "lema": "Una idea por vídeo, explicada fácil.",
+  "cierre": "Guárdalo y pruébalo hoy.",
+  "colores": {
+    "moradoNoche": "#10243E",
+    "moradoVivo": "#E4572E",
+    "cian": "#76E5B1",
+    "lila": "#F1F7F4",
+    "tinta": "#0B1626",
+    "blanco": "#FFFFFF"
+  },
+  "editables": [
+    [
+      "moradoNoche",
+      "Morado noche"
+    ],
+    [
+      "moradoVivo",
+      "Morado vivo"
+    ],
+    [
+      "cian",
+      "Cian (resalte)"
+    ],
+    [
+      "lila",
+      "Lila claro"
+    ],
+    [
+      "tinta",
+      "Tinta"
+    ]
+  ],
+  "reglas": [
+    "El cian nunca de fondo ni para frases enteras: solo una palabra o un detalle.",
+    "Texto blanco sobre morado, texto tinta sobre lila. Nunca cian sobre lila claro."
+  ],
+  "fuentes": {
+    "titulos": {
+      "familia": "Nunito",
+      "pesos": [
+        700,
+        800,
+        900
+      ]
+    }
+  },
+  "animacion": {
+    "entrada": "sube 0,35 em mientras aparece; 0,30 s ease-out (la misma k-rise de Mi canal)",
+    "subtitulo": "cada grupo sube igual en 0,18 s ease-out"
+  },
+  "zonasSeguras": {
+    "abajo": 400,
+    "derecha": 130,
+    "nota": "en 1080×1920: nada importante en los 400 px de abajo ni en los 130 px de la derecha"
+  },
+  "formato": {
+    "pantallaDividida": {
+      "camara": {
+        "y": 0,
+        "alto": 640,
+        "nota": "un tercio de arriba: la cámara (Insta360 Ace Pro), recortada para llenar 1080×640"
+      },
+      "pantalla": {
+        "y": 640,
+        "alto": 1280,
+        "nota": "dos tercios de abajo: la grabación de pantalla del móvil, entera y centrada sobre el fondo morado noche"
+      },
+      "fondo": "moradoNoche",
+      "sincronizar": "las dos grabaciones llevan la voz: se alinean por la onda de sonido (palmada al empezar)"
+    }
+  },
+  "piezas": {
+    "subtitulos": {
+      "tamano": {
+        "1080x1920": 80,
+        "1920x1080": 62
+      },
+      "fuente": "titulos 900",
+      "color": "blanco",
+      "resalte": "cian",
+      "mayusculas": "solo al principio de la frase",
+      "contorno": "moradoNoche, 0,12 em",
+      "sombra": "moradoNoche suave debajo",
+      "agrupar": "de 2 a 4 palabras, una o dos líneas; corta en puntuación",
+      "posicion": {
+        "vertical": "centrado en la unión de cámara y pantalla (33 % del alto)",
+        "horizontal": "centrado, dentro de los 130 px libres de la derecha"
+      }
+    },
+    "gancho": {
+      "tamano": {
+        "1080x1920": 64,
+        "1920x1080": 54
+      },
+      "fuente": "titulos 900",
+      "caja": "moradoNoche, radio .35em, relleno .2em .55em",
+      "texto": "blanco",
+      "resalte": "cian",
+      "posicion": {
+        "vertical": "parte baja de la cámara (24 % del alto)",
+        "horizontal": "centrado"
+      },
+      "aparece": "desde el primer fotograma"
+    },
+    "mensaje": {
+      "tamano": {
+        "1080x1920": 46,
+        "1920x1080": 40
+      },
+      "fuente": "titulos 700",
+      "caja": "lila, bocadillo de chat (radio .6em, piquito abajo a la izquierda)",
+      "texto": "tinta",
+      "etiqueta": "«Copia esto» en titulos 800, .55em, moradoVivo, encima del texto",
+      "posicion": {
+        "vertical": "en la zona de la pantalla, hacia el 60 % del alto",
+        "horizontal": "centrado, ancho máximo 820 px"
+      }
+    },
+    "serie": {
+      "tamano": {
+        "1080x1920": 44,
+        "1920x1080": 40
+      },
+      "fuente": "titulos 800",
+      "color": "cian",
+      "formato": "#01",
+      "posicion": {
+        "vertical": "arriba (8 % del alto)",
+        "horizontal": "izquierda, 6 % de margen"
+      }
+    },
+    "fondo": {
+      "color": "moradoNoche",
+      "nota": "liso, detrás del móvil"
+    }
+  },
+  "pendiente": [
+    "logo: cuadrado redondeado morado vivo con casita blanca y puerta en bocadillo cian"
+  ]
+}

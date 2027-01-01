@@ -1,0 +1,12 @@
+# Vocabulario propio de Whisper (Beagu Studio).
+# Copia este archivo a herramientas\whisper\vocabulario.txt (esa carpeta no está en git) y edítalo a tu gusto.
+#
+# Una palabra o nombre por línea: se pasan a whisper-cli como pista inicial (--prompt) para que acierte la grafía.
+# Las líneas «mal => bien» se aplican después de transcribir, palabra a palabra (sin distinguir mayúsculas).
+# Las que empiezan por # son comentarios. Si cambias algo, las transcripciones nuevas llevan otra clave de caché
+# y se vuelven a hacer; las ya guardadas se siguen usando como hasta ahora.
+Nombre del canal
+Nombre de una montaña
+
+# Correcciones
+mal escrito => bien escrito

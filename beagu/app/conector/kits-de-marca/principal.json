@@ -1,0 +1,141 @@
+{
+  "nombre": "Mi canal",
+  "usuario": "@micanal",
+  "referencia": "el estilo «Mapa»: líneas discontinuas de ruta y perfil de montaña",
+  "colores": {
+    "cianOscuro": "#1D2B53",
+    "cianClaro": "#FFD166",
+    "papel": "#F5F5F0",
+    "tinta": "#14182B",
+    "etiqueta": "#3A4A7A",
+    "textoCaja": "#FBFBF8",
+    "panel": "rgba(17,25,50,.82)",
+    "blanco": "#FFFFFF"
+  },
+  "fuentes": {
+    "titulos": {
+      "familia": "Bricolage Grotesque",
+      "pesos": [
+        700,
+        800
+      ]
+    },
+    "mono": {
+      "familia": "IBM Plex Mono",
+      "pesos": [
+        500,
+        600
+      ]
+    }
+  },
+  "animacion": {
+    "entrada": "sube 0,35 em mientras aparece; 0,30 s ease-out (k-rise)",
+    "subtitulo": "cada grupo sube igual en 0,18 s ease-out",
+    "escalonado": "los bloques de una pieza entran con retraso: 0, 0,12-0,15, 0,26 s; listas 0,35 + 0,22 s por línea"
+  },
+  "piezas": {
+    "subtitulos": {
+      "estilo": "track",
+      "tamano": {
+        "1080x1920": 76,
+        "1920x1080": 59
+      },
+      "fuente": "titulos 700",
+      "color": "blanco",
+      "resalte": "cianClaro",
+      "contorno": "no",
+      "sombra": "suave: 0 .03em .04em #000a, 0 0 .3em #000a, 0 0 .8em #0005",
+      "posicion": {
+        "vertical": "centrado al 68 % de alto",
+        "horizontal": "abajo con 8 % de margen"
+      },
+      "agrupar": "palabra a palabra: hasta 2 palabras / 10 caracteres; corta en puntuación"
+    },
+    "tituloArriba": {
+      "estilo": "track",
+      "tamano": {
+        "1080x1920": 56,
+        "1920x1080": 45
+      },
+      "fuente": "titulos 700",
+      "caja": "cianOscuro, radio .35em, relleno .14em .55em .18em",
+      "texto": "textoCaja",
+      "resalte": "cianClaro",
+      "motivo": "línea discontinua cianClaro bajo el texto (trazo .3em, hueco .22em, grosor .07em)",
+      "posicion": {
+        "vertical": "centrado al 11 % desde arriba",
+        "horizontal": "centrado al 7 %"
+      }
+    },
+    "portada": {
+      "estilo": "track",
+      "tamano": {
+        "1080x1920": 135,
+        "1920x1080": 108
+      },
+      "piezas": [
+        "dato pequeño en mono 600, .2em, espaciado .14em, mayúsculas, cianClaro, con '● ' delante",
+        "titular titulos 800, blanco, interlineado .92, sombra suave, palabra clave cianClaro",
+        "@micanal en mono 500, .15em"
+      ],
+      "motivo": "ruta discontinua cianClaro (SVG del artefacto: path M8 104C46 108 38 52 86 58S150 96 192 16, dasharray 6 5) con punto de salida y meta en círculo, detrás del titular",
+      "posicion": {
+        "vertical": "centrado, 24 %-50 % de alto",
+        "horizontal": "abajo a la izquierda, mitad izquierda"
+      }
+    },
+    "lugar": {
+      "estilo": "perfil",
+      "tamano": {
+        "1920x1080": 67,
+        "1080x1920": 67
+      },
+      "panel": "panel con radio .3em",
+      "piezas": [
+        "triangulito de cumbre cianClaro + nombre titulos 800 blanco",
+        "línea fina cianClaro 50 % y altitud/zona en mono 500 .42em cianClaro"
+      ],
+      "motivo": "perfil de montaña pequeño cianClaro al 65 % abajo del panel",
+      "posicion": "abajo a la izquierda, 5 % de margen"
+    },
+    "datos": {
+      "estilo": "perfil",
+      "tamano": {
+        "1920x1080": 83,
+        "1080x1920": 92
+      },
+      "panel": "papel al 95 %, texto tinta, radio .25em",
+      "piezas": [
+        "etiqueta mono 600 .32em mayúsculas color etiqueta",
+        "dato grande titulos 800",
+        "lista numerada 01, 02, 03 (números en mono color etiqueta), .46em"
+      ],
+      "posicion": "arriba a la izquierda, 5 % de margen"
+    },
+    "antesDespues": {
+      "estilo": "perfil",
+      "tamano": {
+        "1920x1080": 58,
+        "1080x1920": 54
+      },
+      "piezas": [
+        "etiquetas mono 600 mayúsculas en panel con texto cianClaro, radio .2em",
+        "línea discontinua cianClaro entre las dos fotos"
+      ],
+      "fotos": "antes con saturación .8; después con saturación 1.25"
+    },
+    "partes": {
+      "estilo": "track",
+      "tamano": {
+        "1920x1080": 97,
+        "1080x1920": 97
+      },
+      "piezas": [
+        "'PARTE 2' en mono 600 .3em espaciado .2em cianClaro",
+        "nombre titulos 800 blanco, interlineado .95"
+      ],
+      "motivo": "la ruta discontinua de la portada detrás",
+      "posicion": "en el centro"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  // Fase 2: TypeScript solo comprueba el JavaScript existente (npm run typecheck), no compila nada.
+  // Los errores de tipos se irán corrigiendo a partir de la Fase 3; no bloquean npm test.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": false,
+    "skipLibCheck": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact"
+  },
+  "include": ["src"]
+}

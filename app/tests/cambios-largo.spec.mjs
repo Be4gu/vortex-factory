@@ -1,0 +1,44 @@
+// Lo que el usuario elige fuera de la tarjeta (el arranque, los favoritos, la nota) llega al vídeo.
+import { test, expect } from './base.mjs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { cambiosDeNota, diFavoritos, enNota, favoritosDe, sinUsar, usado } from '../servidor/montaje.mjs';
+
+const VIDEO = '2026-03 Portugal', chat = p => p.locator('.chat'), peli = p => p.locator('.t-montado'), hayFfmpeg = spawnSync('ffmpeg', ['-version']).status === 0;
+const t = (clip, frase, mas) => ({ clip, frase, ...mas }), PROPUESTA = { titulo: 'La laguna', notas: '', ganchos: [{ titulo: 'La duda', porque: 'a', tramos: [t('101', 'No sé si voy')] }, { titulo: 'La llegada', porque: 'b', tramos: [t('103', 'Por fin hemos llegado')] }], bloques: [{ titulo: 'La subida', tramos: [{ plano: '102@0' }] }] };
+/** un vídeo largo ya montado una vez, con su guion y su nota */
+async function largo(mundo, page) {
+  const d = mundo.graba(VIDEO); for (const [n, c, s] of [['101', 'red', 30], ['102', 'green', 20], ['103', 'blue', 25]]) execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', `color=${c}:s=160x90:r=30:d=${s}`, '-f', 'lavfi', '-i', `sine=440:d=${s}`, '-c:v', 'libx264', '-preset', 'ultrafast', '-c:a', 'aac', '-shortest', path.join(mundo.disco, VIDEO, '01 Brutos', `VID_${n}.mp4`)]);
+  const D = path.join(mundo.datos, 'prueba'), f = path.join(D, 'montajes', 'm.json'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify({ video: VIDEO, propuesta: PROPUESTA })); fs.mkdirSync(path.join(mundo.notas, 'Guiones'), { recursive: true });
+  const r = JSON.parse(execFileSync(process.execPath, [path.resolve(import.meta.dirname, '..', 'servidor', 'beagu.mjs'), 'prueba', mundo.beagu, mundo.disco, VIDEO, f], { encoding: 'utf8', env: { ...process.env, PIZARRA_VOZ: '' } })); mundo.escribe('Guiones/Montaje.md', `---\ntipo: montaje\n---\n\n# Montaje\n\n${enNota(r.guion, PROPUESTA)}\n`);
+  fs.writeFileSync(path.join(D, 'v-2026-03-portugal.json'), JSON.stringify({ version: 1, video: { nombre: VIDEO }, vista: { x: 60, y: 60, z: .8 }, tarjetas: [{ id: 'e', clase: 'encargo', titulo: 'Montaje', texto: '', x: 0, y: 0, w: 320 }, { id: 'm', clase: 'resultado', tipo: 'montaje', estado: 'ok', nota: 'Guiones/Montaje.md', encargo: 'e', x: 0, y: 260, w: 320 }], flechas: [] }));
+  const a = await mundo.arranca({ PIZARRA_DISCO_CADA: '300' }); await page.goto(a.url); await expect(page.locator('.tarjeta')).toHaveCount(5); await page.waitForTimeout(900); await page.getByRole('heading', { level: 1 }).getByRole('button').click(); await page.getByRole('dialog').getByRole('button', { name: /Portugal/ }).first().click(); await expect(page.getByRole('dialog')).toHaveCount(0);
+  await page.locator('[data-id="m"]').getByRole('button', { name: 'Montar el vídeo' }).click(); await page.getByRole('dialog').getByRole('button', { name: /La duda/ }).click(); await expect(peli(page).locator('video')).toBeVisible({ timeout: 40000 }); return { d, ficha: () => { const m = path.join(D, 'montados'); return JSON.parse(fs.readFileSync(path.join(m, fs.readdirSync(m)[0], 'montaje.json'), 'utf8')); } };
+}
+const grupo = p => peli(p).getByRole('group', { name: 'Empieza con' }), version = (p, n) => expect(peli(p).getByRole('group', { name: 'Versiones' }).getByRole('button', { name: String(n), exact: true })).toHaveAttribute('aria-pressed', 'true', { timeout: 40000 });
+
+test('se cambia el arranque desde la tarjeta, sin Claude y sin perder nada', async ({ mundo, page }) => {
+  test.skip(!hayFfmpeg, 'hace falta ffmpeg'); test.setTimeout(90000); const { d, ficha } = await largo(mundo, page); await expect(grupo(page).getByRole('button', { name: 'La duda' })).toHaveAttribute('aria-pressed', 'true'); const antes = mundo.llamadas().length;
+  await grupo(page).getByRole('button', { name: 'La llegada' }).click(); await version(page, 2); await expect(grupo(page).getByRole('button', { name: 'La llegada' })).toHaveAttribute('aria-pressed', 'true'); await expect(chat(page)).toContainText('Ahora empieza con «La llegada»'); expect(mundo.llamadas()).toHaveLength(antes); const m = ficha(); expect(m.versiones.map(v => v.arranque)).toEqual(['A', 'B']); expect(m.versiones[1].propuesta).toEqual(m.versiones[0].propuesta); expect(m.versiones[1].usa[0]).toEqual({ corto: '103', de: 0, a: 15 });
+  // y escribiéndolo, aunque no diga cuál: vale el que tenga elegido en Beagu Studio
+  await peli(page).getByRole('group', { name: 'Versiones' }).getByRole('button', { name: '1', exact: true }).click(); fs.writeFileSync(path.join(d, 'guion.json'), JSON.stringify({ titulo: 'x', elegido: 'B', ganchos: [{ id: 'A', titulo: 'La duda', tramos: [] }, { id: 'B', titulo: 'La llegada', tramos: [] }], bloques: [] })); await page.waitForTimeout(1600); await page.evaluate(() => dispatchEvent(new Event('focus'))); await expect(peli(page)).toContainText('En Brutos has elegido «La llegada»', { timeout: 15000 });
+  await peli(page).getByLabel('Qué cambiarías').fill('Cambia el arranque, he elegido otro'); await peli(page).getByRole('button', { name: 'Cambiar', exact: true }).click(); await version(page, 3); expect(ficha().versiones.at(-1).arranque).toBe('B');
+});
+
+test('los favoritos que se marcan después se meten todos, y si Claude se deja alguno se le vuelve a pedir', async ({ mundo, page }) => {
+  test.skip(!hayFfmpeg, 'hace falta ffmpeg'); test.setTimeout(90000); const { d, ficha } = await largo(mundo, page); await expect(peli(page)).toContainText('Tu plano favorito no sale en esta versión'); const f = path.join(d, 'medidas.json'), m = JSON.parse(fs.readFileSync(f, 'utf8')); m.planos.find(p => p.id === '103@150').fav = true; fs.writeFileSync(f, JSON.stringify(m)); await page.waitForTimeout(1600); await page.evaluate(() => dispatchEvent(new Event('focus'))); await expect(peli(page)).toContainText('Ninguno de tus 2 planos favoritos sale', { timeout: 15000 });
+  mundo.modo('olvida'); await peli(page).getByRole('button', { name: 'Meterlos' }).click(); await version(page, 2); const l = mundo.llamadas().filter(x => x.fase === 'montar').slice(-2); expect(l[0].texto).toContain('101@120 (0:12–0:30, 18 s): Me jodería darme la vuelta. Vamos a ello.'); expect(l[0].texto).toContain('puede nombrar a alguien'); expect(l[0].texto).not.toContain('Me ha escrito mi hermana'); expect(l[1].texto).toContain('siguen sin salir'); await expect(peli(page)).not.toContainText('en esta versión'); await expect(peli(page)).toContainText('Puede haber algo privado en el minuto'); expect(ficha().versiones.at(-1).propuesta.bloques.at(-1).titulo).toBe('Los favoritos');
+});
+
+test('lo que se cambia en la nota del guion se aplica al vídeo de ahora', async ({ mundo, page }) => {
+  test.skip(!hayFfmpeg, 'hace falta ffmpeg'); test.setTimeout(90000); const { ficha } = await largo(mundo, page); mundo.escribe('Guiones/Montaje.md', mundo.nota('Guiones/Montaje.md').replace('## Gancho: La duda (12 s)', '## Gancho: La llegada (15 s)')); await expect(peli(page)).toContainText('Has cambiado la nota del guion'); await peli(page).getByRole('button', { name: 'Aplicar lo que he cambiado' }).click(); await version(page, 2);
+  const l = mundo.llamadas().find(x => x.texto.includes('Ha quitado')).texto; expect(l).toContain('Ha quitado estas líneas:\n  ## Gancho: La duda (12 s)\n\nY ha puesto estas:\n  ## Gancho: La llegada (15 s)\n\n'); expect(ficha().versiones.at(-1).arranque).toBe('B'); await expect(peli(page)).not.toContainText('Has cambiado la nota');
+});
+
+test('se sabe qué favoritos salen y qué se ha cambiado en una nota', () => {
+  const g = { brutos: [{ corto: '1', planos: [{ id: '1@0', de: 0, a: 20, fav: true, frases: [{ t: 'Hola' }, { t: 'mal', falsa: true }] }, { id: '1@200', de: 20, a: 23, fav: true, privado: ['x'] }, { id: '1@230', de: 23, a: 30 }] }] }, F = favoritosDe(g); expect(F.map(p => p.id)).toEqual(['1@0', '1@200']);
+  const usa = usado([{ corto: '1', trozos: [[18.5, 20.5]], encima: [{ corto: '1', de: 21, en: 0, dur: 1 }] }, { corto: '1', trozos: [[0, 20]], fuera: true }]); expect(usa).toEqual([{ corto: '1', de: 18.5, a: 20.5 }, { corto: '1', de: 21, a: 22 }]); expect(sinUsar(F, usa).map(p => p.id)).toEqual(['1@0']); expect(diFavoritos(F)).toBe('- 1@0 (0:00–0:20, 20 s): Hola\n- 1@200 (0:20–0:23, 3 s): puede nombrar a alguien, así que no te enseño lo que dice, pero {{autor}} lo ha elegido. Ponlo con «plano»');
+  const E = [{ id: '1@0-60', corto: '1', de: 0, a: 6, fav: true, entero: true, frases: [] }]; expect(sinUsar(E, [{ corto: '1', de: 0, a: 4 }])).toEqual(E); expect(sinUsar(E, [{ corto: '1', de: 0, a: 5.8 }])).toEqual([]); expect(diFavoritos(E)).toContain('trozo elegido: tiene que salir entero');
+  expect(cambiosDeNota('# T\n\nEsta nota es para leerlo. Antes.\nuno\nuno\ndos', '# Otro\r\nuno\r\n\r\ntres\r\n> aviso')).toEqual({ quita: ['uno', 'dos'], pon: ['tres'] });
+});

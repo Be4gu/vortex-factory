@@ -1,0 +1,16 @@
+Música de fondo para los shorts
+================================
+
+Deja aquí las pistas que quieras poner de fondo en los shorts (mp3, wav, m4a, aac, ogg, flac).
+Usa solo música libre de derechos: la de la biblioteca de audio de YouTube Studio, por ejemplo, para evitar avisos de derechos de autor.
+Las pistas no se suben a git (solo este archivo).
+
+Uso desde Claude, en el guion de montar_short o de crear_short_proyecto:
+
+  "musica": { "archivo": "nombre-de-la-pista", "volumen": 0.25, "fade": 2 }
+
+- archivo: el nombre de la pista (con o sin extensión) o su ruta completa.
+- volumen: 0,02 a 1; es el volumen de la música cuando nadie habla (0,25 por defecto). Baja sola mientras hablas.
+- fade: segundos del fundido final (2 por defecto).
+
+También se puede limpiar el viento de la voz con  "voz": "limpia".
