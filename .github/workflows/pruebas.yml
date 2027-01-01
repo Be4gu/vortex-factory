@@ -31,7 +31,12 @@ jobs:
       - run: npm ci --prefix beagu/app
       - run: npx playwright install chromium
         working-directory: app
-      - run: choco install ffmpeg -y --no-progress
+      - name: ffmpeg
+        # se usa el programa y no el atajo que pone Chocolatey, que no se cierra cuando se le pide
+        run: |
+          choco install ffmpeg -y --no-progress
+          (Get-ChildItem "$env:ProgramData\chocolatey\lib\ffmpeg" -Recurse -Filter ffmpeg.exe | Select-Object -First 1).DirectoryName | Out-File $env:GITHUB_PATH -Append -Encoding utf8
+      - run: npm run build --prefix beagu/app
       - name: Pruebas de la pizarra
         run: npm test --prefix app
       - name: El instalador se puede hacer
@@ -54,7 +59,11 @@ jobs:
       - run: npm ci --prefix beagu/app
       - run: npx playwright install chromium
         working-directory: beagu/app
-      - run: choco install ffmpeg -y --no-progress
+      - name: ffmpeg
+        # se usa el programa y no el atajo que pone Chocolatey, que no se cierra cuando se le pide
+        run: |
+          choco install ffmpeg -y --no-progress
+          (Get-ChildItem "$env:ProgramData\chocolatey\lib\ffmpeg" -Recurse -Filter ffmpeg.exe | Select-Object -First 1).DirectoryName | Out-File $env:GITHUB_PATH -Append -Encoding utf8
       - run: python -m pip install --quiet numpy==2.5.4 opencv-python-headless==5.0.0.93
       - name: Pruebas del editor
         run: npx playwright test --shard=${{ matrix.parte }}/4

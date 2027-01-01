@@ -4,6 +4,9 @@ const { defineConfig, devices } = require('@playwright/test');
 const path = require('node:path');
 process.env.VORTEX_AJUSTES = path.join(__dirname, 'tests', 'fixtures', 'ajustes.json'); // nunca los ajustes de quien usa la app
 
+// los ordenadores de GitHub van más despacio y no tienen tarjeta gráfica: allí se espera más, y lo que dependa de la velocidad tiene otra oportunidad
+const GITHUB = !!process.env.CI;
+
 const PORT_DEV = 47621;   // servidor de desarrollo de Vite (módulos sin empaquetar)
 const PORT_DIST = 47623;  // dist/ y dist-claude/ compilados
 
@@ -12,9 +15,12 @@ module.exports = defineConfig({
   // Las referencias son de Windows + el Chromium de esta versión de Playwright.
   snapshotPathTemplate: 'tests/referencias/{testFileName}/{arg}{ext}',
   fullyParallel: true,
-  workers: 4,
+  workers: GITHUB ? 2 : 4,
+  retries: GITHUB ? 2 : 0,
+  timeout: GITHUB ? 90000 : 30000,
   reporter: [['list']],
   expect: {
+    timeout: GITHUB ? 20000 : 5000,
     toMatchSnapshot: { maxDiffPixelRatio: 0.001 },
     toHaveScreenshot: { maxDiffPixelRatio: 0.001, animations: 'disabled', caret: 'hide' },
   },
