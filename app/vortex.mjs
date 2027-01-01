@@ -1,4 +1,4 @@
-// Vortex Factory: la pizarra y Beagu Studio en una sola app (docs/adr/0004). Un servidor, una dirección y una ventana.
+// Vortex Factory: la pizarra y Beagu Studio en una sola app. Un servidor, una dirección y una ventana.
 // La dirección es la de Beagu Studio, porque el navegador guarda los proyectos y las fotos por dirección: con otra, no saldrían. La pizarra va en /pizarra/.
 // Cada parte sigue con su código y se puede arrancar sola (así van las pruebas).
 import http from 'node:http';

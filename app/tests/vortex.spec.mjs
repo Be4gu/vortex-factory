@@ -1,4 +1,4 @@
-// Vortex Factory: la pizarra y Beagu Studio, con su código de verdad, en un solo servidor y una sola ventana (docs/adr/0004).
+// Vortex Factory: la pizarra y Beagu Studio, con su código de verdad, en un solo servidor y una sola ventana.
 import { dondeBeagu } from '../servidor/beagu.mjs';
 import { test, expect } from './base.mjs';
 import fs from 'node:fs';

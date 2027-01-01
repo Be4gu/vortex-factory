@@ -1,5 +1,5 @@
 // Dos compilaciones:
-// - `vite build`               → dist/          (la que sirve servidor.ps1 desde el icono del escritorio)
+// - `vite build`               → dist/          (la que sirve servidor.mjs)
 // - `vite build --mode claude` → dist-claude/   (un único index.html con JS y CSS dentro, para claude.ai)
 // Los recursos estáticos (bg/, fonts/, fonts.css, jszip.min.js, iconos) están en public/ y se copian tal cual.
 import { createRequire } from 'node:module';

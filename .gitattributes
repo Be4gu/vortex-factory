@@ -1,0 +1,2 @@
+# Siempre con saltos de línea LF, también en Windows: las pruebas comparan archivos letra por letra
+* text=auto eol=lf

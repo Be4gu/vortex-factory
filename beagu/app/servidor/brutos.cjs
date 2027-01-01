@@ -213,7 +213,7 @@ function voces(app, m, version) {
   }).filter(Boolean);
 }
 /* ---------- trozos elegidos ----------
-   Un trozo elegido es parte de un bruto que el usuario marca con sus segundos para que salga sí o sí (GLOSSARY.md de la pizarra). Se guardan aparte, en trozos.json,
+   Un trozo elegido es parte de un bruto que el usuario marca con sus segundos para que salga sí o sí (docs/GLOSARIO.md). Se guardan aparte, en trozos.json,
    con los segundos que él puso; al leer la ficha, cada uno pasa a ser un plano más, favorito, y lo que quedaba a su alrededor deja de usarse. */
 const MIN_TROZO = .5, archivoTrozos = (app, id) => path.join(dirDe(app, id), 'trozos.json'), trozosDe = (app, id) => leerJson(archivoTrozos(app, id), []);
 /** los bordes de un trozo, movidos unas décimas si caen a mitad de una palabra */

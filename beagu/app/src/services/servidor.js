@@ -2,7 +2,7 @@ import { LOCAL } from './export.js';
 
 /* ---------- servidor local de Node (servidor.mjs): ffmpeg, medios en una carpeta y Whisper ----------
    Solo existe en la versión del ordenador, abierta con el icono. En la de claude.ai, en las pruebas y con el servidor de
-   respaldo (servidor.ps1) no contesta y la app funciona igual, sin sus botones. */
+   respaldo no contesta y la app funciona igual, sin sus botones. */
 /** @typedef {{ servidor: string, version: number, ffmpeg: boolean, ffmpegMotivo?: string, whisper: { listo: boolean, motivo?: string, modelo?: string, gpu?: string } }} EstadoServidor */
 /** @type {Promise<EstadoServidor | null> | null} */
 let ESTADO = null;

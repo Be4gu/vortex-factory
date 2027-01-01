@@ -1,12 +1,12 @@
 # Pizarra
 
-Herramienta local para planificar, revisar y montar los vídeos de un canal. Qué hace y por qué: `../.scratch/pizarra/spec.md`, `../.scratch/shorts/spec.md`, `../.scratch/beagu/spec.md`, `../docs/adr/` y `../GLOSSARY.md`.
+La parte de Vortex Factory para planificar, revisar y montar los vídeos de un canal. Cómo se llama cada cosa: `../docs/GLOSARIO.md`.
 
-- **Abrir:** desde el código, el icono «Vortex Factory» del escritorio (lo crea `../Crear icono en el escritorio.ps1`). Los iconos de antes abren lo mismo.
+- **Abrir:** desde el código, `node app/vortex.mjs`.
 - **Cómo van juntas:** `vortex.mjs` pone un solo servidor en `localhost:47615`. Lo que empieza por `/pizarra/` va a `servidor.mjs`, y lo demás, al `servidor.mjs` de Beagu Studio. La ventana es la suya, con la pizarra en un marco. Se hablan con `postMessage`: `abre` (cambia de pestaña), `nueva` (hay versión nueva), y `oculta` y `visible` (los vídeos sueltan su conexión). Los avisos de la pizarra se piden por `127.0.0.1`, porque el navegador solo abre 6 conexiones por nombre y los vídeos del editor las necesitan.
 - **Colores:** hay modo claro y oscuro, y los dos valen para toda la app. Lo elige el selector de arriba y lo pinta `public/tema.js`, que está igual en las dos partes. Los colores están en variables al principio de `src/estilos.css` aquí y de `src/styles.css` en Beagu Studio: si cambia uno, se cambia en los dos sitios (hay una prueba que lo comprueba). Lo que va encima de un vídeo o de una foto no cambia con el modo.
 - **Sola:** con `PIZARRA_PUERTO` arranca solo la pizarra; así van casi todas las pruebas. Las de las dos juntas están en `tests/vortex.spec.mjs`.
-- **Cambiar algo:** `npm run build` y volver a abrir el icono. La ventana abierta se pone al día sola.
+- **Cambiar algo:** `npm run build` y volver a abrirla. La ventana abierta se pone al día sola.
 - **Probar:** `npm test`. Usa notas, disco, Beagu Studio y un Claude de mentira, y se compila aparte, en `dist-pruebas/`: no gasta suscripción ni toca la pizarra abierta.
 - **De quién es:** en el código no hay nombres, carpetas, marca ni sonidos de nadie. Los pone la pantalla «Ajustes» (`src/Ajustes.jsx`, `servidor/ajustes.mjs`), que sale sola la primera vez. El canal, el nombre (`autor`) y las carpetas van a `../datos/canales.json`; la música, los efectos y la marca, a `ajustes.json` de Beagu Studio (`servidor/ajustes.cjs` allí explica cada campo). En lo que se le dice a Claude se escribe `{{autor}}`, y `servidor/autor.mjs` pone el nombre al enviarlo.
 - **Programas que no van en el instalador:** ffmpeg, Python con OpenCV, Whisper y yt-dlp. `servidor/programas.mjs` mira si ya están y, si no, los baja a `herramientas/` de Beagu Studio cuando alguien pulsa «Preparar» (`src/Programas.jsx`).
@@ -25,7 +25,7 @@ Las subcarpetas de cada vídeo son las de Beagu Studio (`servidor/canal.cjs` all
 
 ## La unión con Beagu Studio
 
-Está en `servidor/beagu.mjs`. Usa el código de Beagu Studio en un programa aparte, sin que esté abierto, y si falla la pizarra sigue igual. Decisión: `../docs/adr/0003`.
+Está en `servidor/beagu.mjs`. Usa el código de Beagu Studio en un programa aparte, sin que esté abierto, y si falla la pizarra sigue igual.
 
 | Qué usa de allí | Para qué |
 | --- | --- |
@@ -59,11 +59,11 @@ tr -d '\r' < recetas/corto.md | grep -v '^actualizado:' | sha1sum | cut -c1-16
 
 ## Aprender de otros vídeos
 
-Qué hace: `../.scratch/estudios/spec.md`. Está en `servidor/estudios.mjs` (los pasos), `estudia.mjs` (bajar y medir uno de YouTube) y `davinci.mjs` (leer los propios de los proyectos de DaVinci; en las pruebas, `PIZARRA_DAVINCI` dice dónde están). Hace falta `yt-dlp` en el PATH (`pip install -U yt-dlp`); si YouTube deja de dejar bajar vídeos, casi siempre es que hay que ponerlo al día. En las pruebas se cambia por uno de mentira con `PIZARRA_YTDLP`.
+Está en `servidor/estudios.mjs` (los pasos), `estudia.mjs` (bajar y medir uno de YouTube) y `davinci.mjs` (leer los propios de los proyectos de DaVinci; en las pruebas, `PIZARRA_DAVINCI` dice dónde están). Hace falta `yt-dlp` en el PATH (`pip install -U yt-dlp`); si YouTube deja de dejar bajar vídeos, casi siempre es que hay que ponerlo al día. En las pruebas se cambia por uno de mentira con `PIZARRA_YTDLP`.
 
 ## Vídeos montados
 
-Qué hace: `../.scratch/beagu/montados.md`. Está en `servidor/montados.mjs` (los pasos), `conector.mjs` (Beagu Studio) y `pelicula.mjs` (ffmpeg).
+Está en `servidor/montados.mjs` (los pasos), `conector.mjs` (Beagu Studio) y `pelicula.mjs` (ffmpeg).
 
 - **Dónde se corta:** `../docs/como-se-corta.md`.
 - **Un short:** Claude recibe el guion, lo grabado, la receta «Cómo monto los shorts», los estudios aprobados y fotogramas. Beagu Studio pone los segundos, enseña cómo queda, Claude lo repasa y se monta. Poco más de un minuto.

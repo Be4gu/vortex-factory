@@ -1,0 +1,41 @@
+name: Algo no funciona
+description: La app falla, se queda parada o hace algo raro
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Gracias por avisar. No hace falta saber programar, con contarlo basta.
+  - type: textarea
+    id: que
+    attributes:
+      label: ¿Qué ha pasado?
+      description: Qué estabas haciendo, qué esperabas y qué ha salido. Si puedes, arrastra aquí una captura.
+    validations:
+      required: true
+  - type: dropdown
+    id: donde
+    attributes:
+      label: ¿Dónde?
+      options: [Al instalarla o abrirla, Pizarra, Brutos, Montaje, Miniaturas, No lo sé]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión de Vortex Factory
+      description: Sale en Configuración › Aplicaciones de Windows.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: ¿Qué Windows tienes?
+      options: [Windows 11, Windows 10, No lo sé]
+    validations:
+      required: true
+  - type: textarea
+    id: registro
+    attributes:
+      label: Registro (opcional)
+      description: Las últimas líneas de «datos\registro.txt», en la carpeta donde se instaló. Léelas antes y borra lo que no quieras enseñar. Aquí lo ve todo el mundo.

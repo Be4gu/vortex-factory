@@ -1,0 +1,22 @@
+{
+ "id": "tienda-de-campana",
+ "tipo": "icono",
+ "nombre": "Tienda de campaña",
+ "descripcion": "Tienda canadiense para acampadas",
+ "actualizado": "2026-10-25T12:00:00.000Z",
+ "icono": {
+  "viewBox": "0 0 24 24",
+  "trazos": [
+   {
+    "d": "M3 20 L12 4 L21 20 Z"
+   },
+   {
+    "d": "M12 20 L9.5 14 L14.5 14 Z",
+    "relleno": true
+   },
+   {
+    "d": "M1.5 20 H22.5"
+   }
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "tienda-de-campana",
+   "file": "tienda-de-campana.json",
+   "tipo": "icono",
+   "nombre": "Tienda de campaña",
+   "descripcion": "Tienda canadiense para acampadas",
+   "actualizado": "2026-10-25T12:00:00.000Z"
+  },
+  {
+   "id": "marcador-de-km",
+   "file": "marcador-de-km.json",
+   "tipo": "grupo",
+   "nombre": "Marcador de km",
+   "descripcion": "Distancia recorrida con icono de bota",
+   "actualizado": "2026-10-25T12:00:00.000Z"
+  },
+  {
+   "id": "subrayado-doble",
+   "file": "subrayado-doble.json",
+   "tipo": "forma",
+   "nombre": "Subrayado doble",
+   "descripcion": "Dos líneas a mano, la de arriba más larga",
+   "actualizado": "2026-10-25T12:00:00.000Z"
+  },
+  {
+   "id": "solo-animacion",
+   "file": "solo-animacion.json",
+   "tipo": "grupo",
+   "nombre": "Solo animación",
+   "descripcion": "",
+   "actualizado": "2026-10-25T12:00:00.000Z"
+  }
+ ]
+}

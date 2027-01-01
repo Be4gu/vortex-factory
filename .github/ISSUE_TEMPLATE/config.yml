@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Tengo una duda o quiero enseñar algo
+    url: https://github.com/Be4gu/vortex-factory/discussions
+    about: Para preguntar, compartir una receta o enseñar un vídeo hecho con la app.

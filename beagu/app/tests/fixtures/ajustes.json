@@ -1,0 +1,81 @@
+{
+  "autor": "Ana",
+  "canal": "Canal de prueba",
+  "carpetaVideos": "X:\\Canal",
+  "marca": {
+    "principal": {
+      "nombre": "Canal de prueba",
+      "usuario": "@CanalDePrueba",
+      "colores": {
+        "cianOscuro": "#0B4250",
+        "cianClaro": "#6FE7F2",
+        "papel": "#E9F4F6",
+        "tinta": "#0D2329",
+        "etiqueta": "#1A6E7C",
+        "textoCaja": "#EEFAFC",
+        "panel": "rgba(6,40,49,.82)",
+        "blanco": "#FFFFFF"
+      },
+      "alias": [
+        "canal-viejo"
+      ]
+    },
+    "burbujas": {
+      "nombre": "IA de prueba",
+      "usuario": "@iadeprueba",
+      "colores": {
+        "moradoNoche": "#2B1166",
+        "moradoVivo": "#7C3AED",
+        "cian": "#22D3EE",
+        "lila": "#F3EEFF",
+        "tinta": "#1A1033",
+        "blanco": "#FFFFFF"
+      },
+      "alias": [
+        "iadeprueba",
+        "ia"
+      ]
+    }
+  },
+  "sonidos": {
+    "entrada": {
+      "archivo": "ES_Swooshes, Whoosh, Mids - Epidemic Sound.mp3",
+      "from": 0.1,
+      "dur": 0.42,
+      "vol": 0.55
+    },
+    "golpe": {
+      "archivo": "ES_Cartoon, Pop, Small Lid - Epidemic Sound.mp3",
+      "from": 0,
+      "dur": 0.3,
+      "vol": 0.8
+    },
+    "clic": {
+      "archivo": "ES_User Interface, Click, Tech Button 05 - Epidemic Sound.mp3",
+      "from": 0,
+      "dur": 0.25,
+      "vol": 0.9
+    },
+    "campanita": {
+      "archivo": "ES_Food & Drink, Glassware, Glass, Small, Kitchen, Ding - Epidemic Sound.mp3",
+      "from": 0.26,
+      "dur": 1.2,
+      "vol": 0.5
+    },
+    "salida": {
+      "archivo": "ES_Cartoon, Pop, Various - Epidemic Sound.mp3",
+      "from": 0.94,
+      "dur": 0.15,
+      "vol": 0.6
+    },
+    "tarjeta": {
+      "archivo": "ES_User Interface, Click, Tech Button 05 - Epidemic Sound.mp3",
+      "dur": 1.2
+    }
+  },
+  "referencia": {
+    "nombre": "La Maliciosa",
+    "cambios": 10,
+    "seguido": 7
+  }
+}

@@ -1,0 +1,1 @@
+{"id":"mvns10i6-58yvem","tipo":"animacion","nombre":"Línea de tiempo · ejemplo","creado":"2026-10-25T12:01:01.135Z","escena":{"bg":"topo","dim":0.2,"file":"2026-10_linea-tiempo","layers":[{"type":"timeline","title":"MI DÍA DE RUTA","points":[{"time":"10:30","label":"Salida"},{"time":"12:30","label":"Cima"},{"time":"18:15","label":"Vuelta"}],"duration":5.5}]}}

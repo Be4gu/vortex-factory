@@ -1,0 +1,61 @@
+# Pasa todas las pruebas con cada propuesta y cada cambio en main. No necesita claves ni cuentas: Claude, las notas y los vídeos son de mentira.
+name: Pruebas
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: pwsh
+jobs:
+  pizarra:
+    name: Pizarra e instalador
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            app/package-lock.json
+            beagu/app/package-lock.json
+      - run: npm ci --prefix app
+      - run: npm ci --prefix beagu/app
+      - run: npx playwright install chromium
+        working-directory: app
+      - run: choco install ffmpeg -y --no-progress
+      - name: Pruebas de la pizarra
+        run: npm test --prefix app
+      - name: El instalador se puede hacer
+        run: node instalador/prepara.mjs
+  editor:
+    name: Editor (${{ matrix.parte }} de 4)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: beagu/app/package-lock.json
+      - run: npm ci --prefix beagu/app
+      - run: npx playwright install chromium
+        working-directory: beagu/app
+      - run: choco install ffmpeg -y --no-progress
+      - run: python -m pip install --quiet numpy==2.5.4 opencv-python-headless==5.0.0.93
+      - name: Pruebas del editor
+        run: npx playwright test --shard=${{ matrix.parte }}/4
+        working-directory: beagu/app

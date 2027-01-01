@@ -1,6 +1,6 @@
 'use strict';
 /* Whisper (whisper.cpp) para el servidor de Node y para el conector de Claude (transcribir_medio).
-   Todo en este ordenador: whisper-cli.exe y el modelo ggml-large-v3 los deja instalar-whisper.ps1 en herramientas/whisper
+   Todo en este ordenador: whisper-cli.exe y el modelo ggml-large-v3 los baja la pizarra (app/servidor/programas.mjs) a herramientas/whisper
    (o donde diga BEAGU_WHISPER_DIR). Prima la precisión: modelo grande, búsqueda en haz (beam 5) y puntuación de Whisper.
    Intenta la tarjeta gráfica (build CUDA) y, si no hay CUDA o no cabe en su memoria, sigue en CPU sin que haga falta hacer nada.
    Tiempos (H.3): Whisper solo da el segundo de cada trozo con mucho error (hasta un segundo, y en un silencio largo inventa frases),
@@ -25,7 +25,7 @@ const COMO_INSTALAR_TURBO = 'Para tener el modelo rápido, descarga ggml-large-v
 /** qué ajuste de DTW lleva cada modelo: con el de otro, whisper-cli no arranca */
 const dtwDe = m => { const n = path.basename(m).toLowerCase(); return /turbo/.test(n) ? 'large.v3.turbo' : (/ggml-(tiny|base|small|medium)/.exec(n) || [])[1] || 'large.v3'; };
 /** cómo se consigue lo que falta: en Vortex Factory hay un botón; en Beagu Studio solo, un programa aparte */
-const COMO = process.env.VORTEX ? 'Prepáralo en Pizarra › Ajustes › Programas que usa.' : 'Ejecuta instalar-whisper.ps1 (se descarga una vez).';
+const COMO = 'Prepáralo en Pizarra › Ajustes › Programas que usa.';
 const EXE = process.platform === 'win32' ? 'whisper-cli.exe' : 'whisper-cli';
 const dirWhisper = () => (process.env.BEAGU_WHISPER_DIR ? path.resolve(process.env.BEAGU_WHISPER_DIR) : path.join(__dirname, '..', 'herramientas', 'whisper'));
 
@@ -62,7 +62,7 @@ function estado(modelo = '') {
   if (!I.modelo) return { listo: false, motivo: 'Falta el modelo de Whisper. ' + COMO };
   if (!I.cuda && !I.cpu) return { listo: false, motivo: 'Falta whisper.cpp. ' + COMO };
   const f = I.cuda && process.env.BEAGU_WHISPER_GPU !== '0' ? gpuFallo(I.modelo) : null;
-  return { listo: true, modelo: path.basename(I.modelo).replace(/^ggml-|\.bin$/g, ''), ...(modelo === 'rapido' ? { rapido: I.rapido } : {}), ...(I.turboFalta ? { aviso: `No tienes el modelo rápido (turbo): se usa el normal. ${COMO_INSTALAR_TURBO}` } : {}), gpu: I.cuda && !(f && process.env.BEAGU_WHISPER_GPU !== '1') && process.env.BEAGU_WHISPER_GPU !== '0' ? 'cuda' : 'cpu', ...(I.vad ? {} : { vad: false, vadMotivo: 'Falta el detector de voz (Silero): ejecuta instalar-whisper.ps1 para que los subtítulos respeten los silencios.' }), ...(f ? { gpuFallo: f.motivo } : {}) };
+  return { listo: true, modelo: path.basename(I.modelo).replace(/^ggml-|\.bin$/g, ''), ...(modelo === 'rapido' ? { rapido: I.rapido } : {}), ...(I.turboFalta ? { aviso: `No tienes el modelo rápido (turbo): se usa el normal. ${COMO_INSTALAR_TURBO}` } : {}), gpu: I.cuda && !(f && process.env.BEAGU_WHISPER_GPU !== '1') && process.env.BEAGU_WHISPER_GPU !== '0' ? 'cuda' : 'cpu', ...(I.vad ? {} : { vad: false, vadMotivo: 'Falta el detector de voz (Silero). Prepáralo en Pizarra › Ajustes › Programas que usa para que los subtítulos respeten los silencios.' }), ...(f ? { gpuFallo: f.motivo } : {}) };
 }
 
 /* ---------- vocabulario propio (F-14) ----------

@@ -1,0 +1,46 @@
+{
+ "items": [
+  {
+   "id": "mvns10i6-58yvem",
+   "file": "mvns10i6-58yvem.json",
+   "tipo": "animacion",
+   "nombre": "Línea de tiempo · ejemplo",
+   "creado": "2026-10-25T12:01:01.135Z"
+  },
+  {
+   "id": "mvnscchq-5b4qjy",
+   "file": "mvnscchq-5b4qjy.json",
+   "tipo": "animacion",
+   "nombre": "Medidor · Subida del mes",
+   "creado": "2026-10-25T12:09:49.886Z"
+  },
+  {
+   "id": "mvnsiw4p-l05mpo",
+   "file": "mvnsiw4p-l05mpo.json",
+   "tipo": "animacion",
+   "nombre": "Cómo elegir ruta si llevas tiempo parado",
+   "creado": "2026-10-25T12:14:55.273Z"
+  },
+  {
+   "id": "mvnsonq5-rm4jnr",
+   "file": "mvnsonq5-rm4jnr.json",
+   "tipo": "animacion",
+   "nombre": "How To Fish · Primeras 3 islas",
+   "creado": "2026-10-25T12:19:24.317Z"
+  },
+  {
+   "id": "mvnspjl8-4mqtmc",
+   "file": "mvnspjl8-4mqtmc.json",
+   "tipo": "animacion",
+   "nombre": "Suscríbete, like y campana",
+   "creado": "2026-10-25T12:20:05.612Z"
+  },
+  {
+   "id": "mvnss5z9-rqigh2",
+   "file": "mvnss5z9-rqigh2.json",
+   "tipo": "animacion",
+   "nombre": "Hola, Marcos",
+   "creado": "2026-10-25T12:22:07.941Z"
+  }
+ ]
+}

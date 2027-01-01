@@ -1,4 +1,4 @@
-// Lee los proyectos de DaVinci del usuario para aprender cómo edita: dónde corta, qué transición pone, cuándo acerca la imagen y qué suena (.scratch/estudios/spec.md).
+// Lee los proyectos de DaVinci del usuario para aprender cómo edita: dónde corta, qué transición pone, cuándo acerca la imagen y qué suena.
 // Cada proyecto es una base de datos (Project.db). Se copia y se lee la copia: DaVinci puede estar abierto y aquí no se escribe nada suyo.
 // Va en un programa aparte (lo lanza estudios.mjs).
 import fs from 'node:fs';

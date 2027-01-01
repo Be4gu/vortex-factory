@@ -38,7 +38,7 @@ function huella(s) {
 }
 const esperar = ms => new Promise(r => setTimeout(r, ms));
 
-/** la lista de copias del servidor, o null si no hay servidor (o es uno sin copias: servidor.ps1, una versión vieja, Vite, claude.ai) */
+/** la lista de copias del servidor, o null si no hay servidor (o es uno sin copias: una versión vieja, Vite, claude.ai) */
 async function listarCopias() {
   if (!LOCAL) return null;
   const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 4000);

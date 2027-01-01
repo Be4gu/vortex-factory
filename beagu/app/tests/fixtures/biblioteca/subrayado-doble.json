@@ -1,0 +1,18 @@
+{
+ "id": "subrayado-doble",
+ "tipo": "forma",
+ "nombre": "Subrayado doble",
+ "descripcion": "Dos líneas a mano, la de arriba más larga",
+ "actualizado": "2026-10-25T12:00:00.000Z",
+ "forma": {
+  "viewBox": "0 0 400 60",
+  "trazos": [
+   {
+    "d": "M5 20 Q200 5 395 18"
+   },
+   {
+    "d": "M60 48 Q210 36 360 45"
+   }
+  ]
+ }
+}

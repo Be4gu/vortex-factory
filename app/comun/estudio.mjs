@@ -1,4 +1,4 @@
-// Los estudios: vídeos de YouTube de otros canales de los que Claude saca cómo están montados (.scratch/estudios/spec.md).
+// Los estudios: vídeos de YouTube de otros canales de los que Claude saca cómo están montados.
 // Lo usan el servidor y la pantalla, para que los dos digan lo mismo.
 
 export const MAX_VIDEOS = 5;

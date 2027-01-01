@@ -32,6 +32,10 @@ Para ponerla al día, pasa el instalador nuevo por encima: tus pizarras y tus aj
 
 En la carpeta donde se instala: las pizarras en `datos/` y las copias, la biblioteca y los medios en `beagu/app/`. Las notas y los vídeos, donde tú digas la primera vez. Los proyectos de miniaturas los guarda el navegador, con una copia diaria en `beagu/app/copias/`.
 
+## Aportar
+
+Hace falta gente que la pruebe en su ordenador, avise de fallos, dé ideas, comparta recetas o escriba código. En [CONTRIBUTING.md](CONTRIBUTING.md) está cómo, también si no programas.
+
 ## Licencia
 
 [AGPL 3](LICENSE): puedes usarla, cambiarla y compartirla, y si repartes una versión cambiada tienes que dar también su código. Lo que hacen otros y va dentro está en [LICENCIAS.md](LICENCIAS.md). Vortex Factory no es un producto de Anthropic, de Google ni de Blackmagic Design.
