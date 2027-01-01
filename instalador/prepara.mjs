@@ -8,6 +8,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 
 const AQUI = import.meta.dirname, RAIZ = path.join(AQUI, '..'), APP = path.join(RAIZ, 'app'), BEAGU = path.join(RAIZ, 'beagu', 'app'), SALIDA = path.join(AQUI, 'salida'), CODIGO = path.join(SALIDA, 'limpio'), CARGA = path.join(SALIDA, 'carga'), O = new Set(process.argv.slice(2));
 const { version } = JSON.parse(fs.readFileSync(path.join(APP, 'package.json'), 'utf8')), WIN = process.env.SystemRoot || 'C:\\Windows', TAR = path.join(WIN, 'System32', 'tar.exe'), CSC = path.join(WIN, 'Microsoft.NET', 'Framework64', 'v4.0.30319', 'csc.exe');
@@ -29,10 +30,11 @@ function codigo() {
 }
 
 /* ---------- lo que se instala ---------- */
-function carga() {
+async function carga() {
   fs.rmSync(CARGA, { recursive: true, force: true }); const de = path.join(CODIGO, 'app'), beagu = path.join(CODIGO, 'beagu', 'app'), en = path.join(CARGA, 'beagu', 'app');
   for (const f of ['servidor.mjs', 'vortex.mjs', 'package.json', 'servidor', 'comun', 'recetas']) copia(path.join(de, f), path.join(CARGA, 'app', f)); copia(path.join(APP, 'dist'), path.join(CARGA, 'app', 'dist'));
   for (const f of ['servidor.mjs', 'package.json', 'index.html', 'servidor', 'conector', 'docs', 'src', 'musica', 'scripts']) copia(path.join(beagu, f), path.join(en, f)); copia(path.join(BEAGU, 'dist'), path.join(en, 'dist'));
+  await (await import(pathToFileURL(path.join(BEAGU, 'scripts', 'exportar-rotulos', 'compila.mjs')).href)).compila(path.join(en, 'scripts', 'exportar-rotulos', 'listo')); // quien la instala no tiene con qué compilarla
   copia(path.join(BEAGU, 'node_modules', 'playwright-core'), path.join(en, 'node_modules', 'playwright-core')); // pinta los rótulos con el navegador del ordenador
   copia(path.join(BEAGU, 'herramientas', 'deteccion', 'face_detection_yunet_2023mar.onnx'), path.join(en, 'herramientas', 'deteccion', 'face_detection_yunet_2023mar.onnx'));
   copia(process.execPath, path.join(CARGA, 'node', 'node.exe')); copia(path.join(AQUI, 'licencias'), path.join(CARGA, 'licencias')); copia(path.join(CODIGO, 'LICENSE'), path.join(CARGA, 'LICENSE.txt')); copia(path.join(CODIGO, 'LICENCIAS.md'), path.join(CARGA, 'LICENCIAS.md'));
@@ -67,4 +69,4 @@ if (O.has('--solo-web')) { web(); process.exit(0); }
 if (O.has('--solo-revisar')) { codigo(); di('revisado: nada personal'); process.exit(0); }
 if (!O.has('--sin-compilar')) { const vite = d => corre(process.execPath, [path.join(d, 'node_modules', 'vite', 'bin', 'vite.js'), 'build', '--logLevel', 'error'], { cwd: d }); vite(APP); vite(BEAGU); di('compilado'); }
 codigo(); di('código limpio en ' + path.relative(RAIZ, CODIGO));
-carga(); di('carpeta de instalación'); di('instalador de ' + instalador()); web();
+await carga(); di('carpeta de instalación'); di('instalador de ' + instalador()); web();
