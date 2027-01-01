@@ -2,7 +2,7 @@
 //   salida/codigo/                    el código de las dos partes juntas y limpio, para publicarlo (sin historial, notas de trabajo ni nada de nadie)
 //   salida/carga/                     lo que se instala
 //   salida/Instalar-Vortex-Factory.exe
-//   salida/web/                       la página de descarga, con la versión y la huella puestas (web/ lleva los huecos)
+//   salida/web/                       la página, con el enlace a GitHub puesto (web/ lleva el hueco); solo con --repo
 // Si encuentra algo personal, se para: PROHIBIDO dice qué busca.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -59,17 +59,16 @@ function instalador() {
 }
 
 /* ---------- la página de descarga ---------- */
-/** web/ con la versión, el tamaño y la huella puestos. --repo=quien/nombre: el instalador y el código están en GitHub; sin él, el instalador va al lado de la página. --web=dirección: para que salga la imagen al compartir el enlace, que tiene que ir entera */
+/** web/ con el enlace a GitHub puesto. --web=dirección: para que salga la imagen al compartir el enlace, que tiene que ir entera */
 function web() {
-  const { version: v, bytes, sha256 } = JSON.parse(fs.readFileSync(path.join(SALIDA, 'version.json'), 'utf8')), repo = [...O].find(x => x.startsWith('--repo='))?.slice(7), en = path.join(SALIDA, 'web'); fs.rmSync(en, { recursive: true, force: true }); copia(path.join(RAIZ, 'web'), en);
-  const da = { version: v, mb: String(Math.round(bytes / 1e6)), sha: sha256, descarga: repo ? `https://github.com/${repo}/releases/latest/download/Instalar-Vortex-Factory.exe` : 'Instalar-Vortex-Factory.exe', codigo: `https://github.com/${repo}` };
-  let t = fs.readFileSync(path.join(en, 'index.html'), 'utf8').replace(/\{\{(\w+)\}\}/g, (_, k) => da[k]); const sitio = [...O].find(x => x.startsWith('--web='))?.slice(6).replace(/\/$/, ''); if (sitio) t = t.replace('content="img/portada.png"', `content="${sitio}/img/portada.png"`).replace('<meta property="og:title"', `<link rel="canonical" href="${sitio}/">\n<meta property="og:url" content="${sitio}/">\n<meta property="og:title"`);
-  if (!repo) t = t.replace(/<!--codigo-->[\s\S]*?<!--\/codigo-->/g, ''); fs.writeFileSync(path.join(en, 'index.html'), t);
-  if (!repo) for (const x of ['', '.sha256.txt']) fs.copyFileSync(path.join(SALIDA, 'Instalar-Vortex-Factory.exe' + x), path.join(en, 'Instalar-Vortex-Factory.exe' + x));
+  const dame = k => [...O].find(x => x.startsWith(k))?.slice(k.length).replace(/\/$/, ''), repo = dame('--repo='), sitio = dame('--web='), en = path.join(SALIDA, 'web'); if (!repo) return di('sin --repo=quien/nombre no se hace la página');
+  fs.rmSync(en, { recursive: true, force: true }); copia(path.join(RAIZ, 'web'), en); let t = fs.readFileSync(path.join(en, 'index.html'), 'utf8').replaceAll('{{codigo}}', `https://github.com/${repo}`);
+  if (sitio) t = t.replace('content="img/portada.png"', `content="${sitio}/img/portada.png"`).replace('<meta property="og:title"', `<link rel="canonical" href="${sitio}/">\n<meta property="og:url" content="${sitio}/">\n<meta property="og:title"`);
+  fs.writeFileSync(path.join(en, 'index.html'), t); di('página en ' + path.relative(RAIZ, en));
 }
 
 fs.mkdirSync(SALIDA, { recursive: true });
-if (O.has('--solo-web')) { web(); di('página en ' + path.relative(RAIZ, path.join(SALIDA, 'web'))); process.exit(0); }
+if (O.has('--solo-web')) { web(); process.exit(0); }
 if (!O.has('--sin-compilar')) { const vite = d => corre(process.execPath, [path.join(d, 'node_modules', 'vite', 'bin', 'vite.js'), 'build', '--logLevel', 'error'], { cwd: d }); vite(APP); vite(BEAGU); di('compilado'); }
 codigo(); di('código limpio en ' + path.relative(RAIZ, CODIGO)); if (O.has('--solo-codigo')) process.exit(0);
-carga(); di('carpeta de instalación'); di('instalador de ' + instalador()); web(); di('página en ' + path.relative(RAIZ, path.join(SALIDA, 'web')));
+carga(); di('carpeta de instalación'); di('instalador de ' + instalador()); web();

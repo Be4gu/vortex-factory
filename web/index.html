@@ -36,20 +36,16 @@ header nav{display:flex;gap:26px}
 header nav a{color:var(--suave);text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}
 header nav a:hover{color:var(--tinta)}
 
-.boton{display:inline-flex;align-items:center;min-height:52px;padding:12px 26px;border-radius:12px;background:var(--cian);color:var(--sobre);font-weight:600;font-size:18px;text-decoration:none;transition:background .15s}
+.boton{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:12px;background:var(--cian);color:var(--sobre);font-weight:600;font-size:18px;text-decoration:none;transition:background .15s}
 .boton:hover{background:var(--claro)}
 header .boton{min-height:44px;padding:8px 18px;font-size:16px;flex:none}
-.boton.otro{gap:10px;background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--linea)}
-.boton.otro:hover{background:#ffffff0f;box-shadow:inset 0 0 0 1.5px var(--cian)}
-.git{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;color:var(--suave);text-decoration:none;font-weight:600;font-size:16px}
-.git:hover{color:var(--tinta)}
 
 .portada{position:relative;isolation:isolate;padding:clamp(48px,7vw,96px) max(5vw,18px) 0;overflow:clip}
 .portada .texto{max-width:660px}
 h1{font-size:clamp(40px,6.2vw,80px)}
 .portada .texto>p{font-size:clamp(18px,1.6vw,21px);color:var(--suave);margin-top:22px;max-width:56ch}
 .descarga{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:32px}
-.descarga small{font-size:15px;color:var(--suave);line-height:1.45;flex-basis:100%}
+.descarga small{font-size:15px;color:var(--suave);line-height:1.45}
 .vortice{position:absolute;z-index:-1;width:clamp(460px,66vw,1060px);max-width:none;right:clamp(-420px,-20vw,-120px);top:clamp(-150px,-7vw,-40px)}
 .vortice img{width:100%;animation:gira 90s linear infinite}
 @keyframes gira{to{transform:rotate(-360deg)}}
@@ -86,8 +82,6 @@ h1{font-size:clamp(40px,6.2vw,80px)}
 .instala li{counter-increment:n}
 .instala li::before{content:counter(n);font:800 56px/1 Bricolage,sans-serif;color:var(--cian);display:block;margin-bottom:14px}
 .instala li p{color:var(--suave);margin-top:8px}
-.huella{margin-top:44px;padding-top:24px;border-top:1px solid var(--linea);color:var(--suave);font-size:15px}
-code{font:14px/1.5 "Cascadia Mono",Consolas,monospace;color:var(--tinta);overflow-wrap:anywhere}
 
 .dudas .dentro{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px clamp(32px,6vw,90px)}
 details{border-bottom:1px solid var(--linea)}
@@ -101,7 +95,6 @@ details p{color:var(--suave);padding:0 44px 22px 0;max-width:66ch}
 .cierre{position:relative;isolation:isolate;overflow:clip;text-align:center;background:linear-gradient(var(--fondo),#0F3944)}
 .cierre h2{font-size:clamp(34px,5.4vw,68px);max-width:15ch;margin-inline:auto}
 .cierre .boton{margin-top:34px}
-.cierre small{display:block;margin-top:16px;color:var(--suave);font-size:15px}
 .cierre img{position:absolute;z-index:-1;width:min(900px,150vw);max-width:none;left:50%;top:50%;translate:-50% -50%;opacity:.13}
 footer{background:#071318;color:var(--suave);font-size:15px;padding:36px max(5vw,18px)}
 footer .dentro{display:flex;flex-wrap:wrap;gap:12px 34px}
@@ -114,8 +107,6 @@ footer p{flex:1 1 420px}
   .vortice{width:560px;right:-300px;top:-130px;opacity:.2}
   .portada .pantalla{width:170%;max-width:none}
 }
-@media (max-width:900px){.git span{display:none}header .dentro{gap:10px}}
-@media (max-width:359px){header .git{display:none}}
 @media (max-width:620px){.hace{grid-template-columns:minmax(0,1fr)}header .boton{padding:8px 14px}.descarga .boton{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vortice img{animation:none}}
 </style>
@@ -124,8 +115,7 @@ footer p{flex:1 1 420px}
 <header><div class="dentro">
   <a class="marca" href="#arriba"><img src="img/remolino-oscuro.svg" alt="" width="34" height="34">Vortex Factory</a>
   <nav aria-label="Secciones"><a href="#como">Cómo funciona</a><a href="#necesitas">Qué necesitas</a><a href="#dudas">Dudas</a></nav>
-  <!--codigo--><a class="git" href="{{codigo}}" aria-label="Ver el código en GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>GitHub</span></a><!--/codigo-->
-  <a class="boton" href="{{descarga}}">Descargar</a>
+  <a class="boton" href="{{codigo}}"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>GitHub</a>
 </div></header>
 
 <main id="arriba">
@@ -134,8 +124,8 @@ footer p{flex:1 1 420px}
   <div class="dentro">
     <div class="texto">
       <h1>Tus vídeos, de la idea al montaje</h1>
-      <p>Planificas en una pizarra, revisas lo que has grabado y sales con el vídeo montado. Todo en una app para Windows, gratis y de código abierto.</p>
-      <div class="descarga"><a class="boton" href="{{descarga}}">Descargar para Windows</a><!--codigo--><a class="boton otro" href="{{codigo}}"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Ver el código</a><!--/codigo--><small>Versión {{version}} · {{mb}} MB · Windows 10 y 11 de 64 bits<br><a href="#aviso">Windows te avisará al abrirla: por qué y qué hacer</a></small></div>
+      <p>Planificas en una pizarra, revisas lo que has grabado y sales con el vídeo montado. Todo en una sola app para Windows.</p>
+      <div class="descarga"><a class="boton" href="{{codigo}}"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Ver en GitHub</a><small>Gratis y de código abierto<br>Windows 10 y 11 de 64 bits</small></div>
     </div>
     <img class="pantalla" src="img/pizarra.webp" width="1800" height="1075" alt="La pizarra: una nota sobre el canal y una receta, unidas a un encargo, y al lado las cinco ideas que ha propuesto Claude, cada una con su botón de aprobar.">
   </div>
@@ -198,11 +188,10 @@ footer p{flex:1 1 420px}
 <section class="banda instala"><div class="dentro">
   <h2>Cómo se instala</h2>
   <ol>
-    <li><h3>Descarga y abre el instalador</h3><p>No pide permisos de administrador y se quita como cualquier otra app.</p></li>
-    <li id="aviso"><h3>Windows avisa: es normal</h3><p>«Windows protegió su PC» sale con las apps nuevas que no llevan firma digital, y esta aún no la tiene. Pulsa «Más información» y «Ejecutar de todas formas».<!--codigo--> Si antes quieres ver qué hace, <a href="{{codigo}}">todo el código está en GitHub</a>.<!--/codigo--></p></li>
+    <li><h3>Entra en GitHub</h3><p>Allí está todo el código y, en <a href="{{codigo}}/releases/latest">la última versión</a>, el instalador. No pide permisos de administrador y se quita como cualquier otra app.</p></li>
+    <li><h3>Windows avisa: es normal</h3><p>«Windows protegió su PC» sale con las apps nuevas que no llevan firma digital, y esta aún no la tiene. Pulsa «Más información» y «Ejecutar de todas formas».</p></li>
     <li><h3>Dile cómo se llama tu canal</h3><p>Eliges dónde guardar las notas y los vídeos, y la app te deja preparado el primer encargo.</p></li>
   </ol>
-  <p class="huella">Para comprobar que tienes el original, compara su huella SHA-256 con esta: <code>{{sha}}</code></p>
 </div></section>
 
 <section class="banda dudas" id="dudas"><div class="dentro">
@@ -220,13 +209,13 @@ footer p{flex:1 1 420px}
 
 <section class="banda cierre"><img src="img/remolino-oscuro.svg" alt="" width="900" height="900" loading="lazy">
   <h2>El próximo vídeo puede empezar hoy</h2>
-  <a class="boton" href="{{descarga}}">Descargar para Windows</a><small>Gratis · Versión {{version}} · {{mb}} MB</small>
+  <a class="boton" href="{{codigo}}"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Ver en GitHub</a>
 </section>
 </main>
 
 <footer><div class="dentro">
   <p>Vortex Factory es software libre, con licencia AGPL 3. No es un producto de Anthropic ni de Blackmagic Design. Las capturas son de un canal inventado.</p>
-  <!--codigo--><a href="{{codigo}}">Código fuente en GitHub</a><!--/codigo-->
+  <a href="{{codigo}}">Código fuente en GitHub</a>
 </div></footer>
 <script>
 { // el short solo se mueve cuando se ve, y nunca si se ha pedido menos movimiento
