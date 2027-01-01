@@ -24,7 +24,7 @@ body:
     attributes:
       label: Versión de Vortex Factory
       description: Sale en Configuración › Aplicaciones de Windows.
-      placeholder: 1.0.0
+      placeholder: 1.0.1
     validations:
       required: true
   - type: dropdown
