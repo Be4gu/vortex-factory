@@ -1,0 +1,16 @@
+{
+ "id": "solo-animacion",
+ "tipo": "grupo",
+ "nombre": "Solo animación",
+ "descripcion": "",
+ "actualizado": "2026-10-25T12:00:00.000Z",
+ "para": "animacion",
+ "capas": [
+  {
+   "type": "text",
+   "text": "HOLA",
+   "x": 300,
+   "y": 300
+  }
+ ]
+}

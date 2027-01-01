@@ -1360,7 +1360,7 @@ function findModeloSujeto() {
   }
   return null;
 }
-const AVISO_SIN_DETECTOR = 'No hay detector del sujeto: hace falta Python con opencv-python-headless (python -m pip install opencv-python-headless==4.10.0.84) y el modelo face_detection_yunet_2023mar.onnx en app\\herramientas\\deteccion\\ (instalar-deteccion.ps1 lo descarga una vez).';
+const AVISO_SIN_DETECTOR = 'Falta el análisis de imagen, que es lo que encuentra las caras. Prepáralo en Pizarra › Ajustes › Programas que usa.';
 /* disponible → { py, modelo, script }; si no, null. Con OpenCV 5 (sin HOG) vale igual, solo con caras: el 22/12/2026 otro programa lo actualizó y el detector entero se quedó apagado */
 function detectorSujeto() {
   if (process.env.BEAGU_SIN_SUJETO) return null;
@@ -3103,7 +3103,7 @@ function conDatos(texto, r, file, args) {
 }
 async function transcribeMedia(args) {
   const lib = whisperLib(), modelo = args.modelo === 'rapido' ? 'rapido' : '', est = lib.estado(modelo);
-  if (!est.listo) throw new Error(est.motivo + ' (instalar-whisper.ps1, en la carpeta app de Beagu Studio; se descarga una sola vez, unos 4 GB).');
+  if (!est.listo) throw new Error(est.motivo);
   const { file, st } = mediaPath(args.ruta);
   const desde = Math.max(0, +args.desde || 0), hasta = Math.max(0, +args.hasta || 0), idioma = /^[a-z]{2,3}$|^auto$/.test(String(args.idioma || '')) ? String(args.idioma) : 'es';
   if (hasta && hasta <= desde) throw new Error('«hasta» tiene que ser mayor que «desde».');
@@ -3248,10 +3248,10 @@ SUBTITULOS (todos los subtítulos de un vídeo en UNA sola capa, solo animacione
   Se estila como un texto (font, size, fill, stroke, strokeW, upper, shadow, box…); "wrapW" = ancho (px) a partir del que la frase pasa a dos líneas (0 = una línea).
   Posición por defecto: abajo (y = 82 % del alto; en vertical, 62 %). Con las frases de transcribir_medio ("frases" del .json) puedes pasarlas tal cual en "cues".
   inAnim/outAnim (por defecto none) se aplican a cada frase. Una capa en vez de una por palabra: la línea de tiempo queda limpia y se edita en el inspector (lista de frases).
-TABLA (tabla del dinamómetro, solo animaciones): { "type":"tabla", "title":"DINAMÓMETRO", "subtitle":"Prueba 1",
-  "colA":"Antes", "colB":"Después", "colorA":"#B9C6CF", "colorB":"#F5A524", "unit":"N", "threshold":80,
-  "rows":[ {"name":"Extensión de rodilla", "a":294, "b":282, "pct":95, "start":1.2},
-    {"name":"Flexión de rodilla", "a":217.3, "b":160, "pct":73, "start":4.2} ],
+TABLA (dos medidas por fila, solo animaciones): { "type":"tabla", "title":"MI PROGRESO", "subtitle":"Kilos en cada ejercicio",
+  "colA":"Antes", "colB":"Después", "colorA":"#B9C6CF", "colorB":"#F5A524", "unit":"kg", "threshold":80,
+  "rows":[ {"name":"Sentadilla", "a":60, "b":57, "pct":95, "start":1.2},
+    {"name":"Peso muerto", "a":80, "b":60, "pct":75, "start":4.2} ],
   "focus":true, "summary":true, "hold":3, "outro":true }
 VIDEO y AUDIO (clips de un archivo de la carpeta app/medios, solo animaciones): primero la lista "media" de la escena y luego las capas que apuntan a ella.
   { "aspect":"9:16", "media":[ { "id":"final", "kind":"video", "name":"final.mp4", "file":"medios/final.mp4", "w":1920, "h":1080, "dur":600 } ],
@@ -3376,7 +3376,7 @@ En vertical, un plano 16:9 recortado solo enseña el 32 % del ancho. Elige por e
    Si del rótulo original asoma un trozo dentro del recorte, bórralo con "tapar":[[x, y, w, h], …] (fracciones del plano,
    se desenfoca ese rectángulo; ajústalo a las letras y no lo pongas sobre la cara) y, si aún se nota, pon encima un texto rehecho.
    Si {{autor}} se mueve dentro del plano (el móvil en la mano), pon "seguir":true en el tramo (o en el guion): el recorte lo acompaña, suavizado y con zona muerta (en crear_short_proyecto, claves ox/oy). Entre cortes, un tramo por plano con su "x".
-   Si la respuesta dice «cara cortada en el origen», la cara ya está cortada en el vídeo original y ningún reencuadre lo arregla: usa "entero" (plano completo con fondo desenfocado), acorta el tramo o descártalo. El detector es OpenCV con Python (instalar-deteccion.ps1, una vez).
+   Si la respuesta dice «cara cortada en el origen», la cara ya está cortada en el vídeo original y ningún reencuadre lo arregla: usa "entero" (plano completo con fondo desenfocado), acorta el tramo o descártalo. El detector es OpenCV con Python (se prepara en Pizarra › Ajustes › Programas que usa).
 2. "partido": arriba una franja con "zona":[x, y, w, h] (el gráfico o el texto, de lado a lado) y debajo el recorte de {{autor}}
    ("x", "y", "zoom") llenando el resto. Sin desenfoque. Para un gráfico o algo que no se pueda reescribir. El recorte de abajo
    no puede enseñar otra vez la zona cortada: ajústalo con "zoom"/"y" o bórrala con "tapar".
@@ -3548,8 +3548,8 @@ con Whisper large-v3 (el modelo más preciso; la tarjeta gráfica si cabe y, si 
   guardadas y transcribe solo el trozo que falte (tarda; se ve el avance en el panel «Medios»). La capa guarda su pista ("fuente"): en la app, el
   botón «Actualizar subtítulos» de su inspector (o volver a pedirlo) la recalcula tras mover o recortar clips, conservando su estilo y las frases
   que {{autor}} corrigió a mano. Para subtitular una pista hacen falta clips de audio o vídeo con sonido en ella (mira listar_proyectos).
-- "idioma": "es" por defecto; "auto" lo detecta. Si dice que Whisper no está instalado, {{autor}} tiene que ejecutar instalar-whisper.ps1
-  (carpeta app de Beagu Studio; descarga unos 4 GB una sola vez).
+- "idioma": "es" por defecto; "auto" lo detecta. Si dice que Whisper no está instalado, {{autor}} tiene que
+  prepararlo en Pizarra › Ajustes › Programas que usa.
 - Los tiempos son exactos: Whisper trabaja solo sobre la voz (detector de voz Silero: los silencios no se transcriben ni se inventan frases)
   y el segundo de cada palabra sale de su alineación (DTW) y se ajusta a donde empieza y acaba la voz. Una frase empieza cuando se oye su
   primera palabra y acaba al terminar la última (+0,1 s); una pausa de 0,3 s o más separa frases y en ella no hay subtítulo.

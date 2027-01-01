@@ -1,24 +1,22 @@
-// Hace la versión para los demás: node instalador/prepara.mjs [--sin-compilar] [--solo-codigo] [--solo-web] [--repo=quien/nombre] [--web=https://direccion]
-//   salida/codigo/                    el código de las dos partes juntas y limpio, para publicarlo (sin historial, notas de trabajo ni nada de nadie)
+// Hace el instalador y la página: node instalador/prepara.mjs [--sin-compilar] [--solo-revisar] [--solo-web] [--repo=quien/nombre] [--web=https://direccion]
+//   salida/limpio/                    los archivos del repositorio, sin nada de lo que guarda quien usa la app
 //   salida/carga/                     lo que se instala
 //   salida/Instalar-Vortex-Factory.exe
-//   salida/web/                       la página, con el enlace a GitHub puesto (web/ lleva el hueco); solo con --repo
-// Si encuentra algo personal, se para: PROHIBIDO dice qué busca.
+//   salida/web/                       la página, con el enlace a GitHub puesto (web/ lleva el hueco)
+// Antes de hacer nada mira que no haya nada personal: PROHIBIDO dice qué busca.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { dondeBeagu } from '../app/servidor/beagu.mjs';
 
-const AQUI = import.meta.dirname, RAIZ = path.join(AQUI, '..'), APP = path.join(RAIZ, 'app'), BEAGU = dondeBeagu(), SALIDA = path.join(AQUI, 'salida'), CODIGO = path.join(SALIDA, 'codigo'), CARGA = path.join(SALIDA, 'carga'), O = new Set(process.argv.slice(2));
+const AQUI = import.meta.dirname, RAIZ = path.join(AQUI, '..'), APP = path.join(RAIZ, 'app'), BEAGU = path.join(RAIZ, 'beagu', 'app'), SALIDA = path.join(AQUI, 'salida'), CODIGO = path.join(SALIDA, 'limpio'), CARGA = path.join(SALIDA, 'carga'), O = new Set(process.argv.slice(2));
 const { version } = JSON.parse(fs.readFileSync(path.join(APP, 'package.json'), 'utf8')), WIN = process.env.SystemRoot || 'C:\\Windows', TAR = path.join(WIN, 'System32', 'tar.exe'), CSC = path.join(WIN, 'Microsoft.NET', 'Framework64', 'v4.0.30319', 'csc.exe');
 const corre = (exe, args, o = {}) => execFileSync(exe, args, { encoding: 'utf8', maxBuffer: 1e9, stdio: ['ignore', 'pipe', 'inherit'], ...o }), t0 = Date.now(), di = t => console.log(`${String(Math.round((Date.now() - t0) / 1000)).padStart(3)} s  ${t}`);
 const copia = (de, a) => { fs.mkdirSync(path.dirname(a), { recursive: true }); fs.cpSync(de, a, { recursive: true, dereference: true }); };
 /** los archivos del repositorio que hay en una carpeta, también los que aún no tienen commit */
 const archivos = (raiz, ...que) => corre('git', ['-C', raiz, 'ls-files', '-co', '--exclude-standard', '-z', '--', ...que]).split('\0').filter(f => f && fs.existsSync(path.join(raiz, f)));
-const NO_BEAGU = /^(\.claude|\.git|tests|docs\/(?!marca)|scripts|revision|instalar-|iniciar\.cmd|servidor\.ps1|playwright\.config|conector\/(manifest\.json|icon\.png))/;
 
-/* ---------- el código, junto y limpio ---------- */
+/* ---------- el código, limpio ---------- */
 /** lo personal de quien publica no se escribe aquí, que esto también se publica: va en datos/, una expresión por línea */
 const LISTA = path.join(RAIZ, 'datos', 'lo que no se publica.txt'), suyo = fs.existsSync(LISTA) ? fs.readFileSync(LISTA, 'utf8').split(/\r?\n/).filter(l => l.trim() && !l.startsWith('#')).map(l => new RegExp(l, 'i')) : [];
 if (!suyo.length) console.warn('Sin «datos/lo que no se publica.txt» solo se buscan claves, no nombres ni carpetas.');
@@ -26,11 +24,7 @@ const PROHIBIDO = [...suyo, /BEGIN [A-Z ]*PRIVATE KEY|sk-ant-[\w-]{20}|gh[pousr]
 /** los nombres de los demás también son suyos: aparecen en licencias y se respetan */
 const revisa = raiz => { const mal = []; for (const f of fs.readdirSync(raiz, { recursive: true, withFileTypes: true })) { if (!f.isFile() || /\.(png|ico|ttf|woff2?|wasm|onnx|exe|dll|jpg|zip)$/i.test(f.name)) continue; const r = path.join(f.parentPath, f.name), rel = path.relative(raiz, r); if (/(^|\/)(licencias|node_modules)\/|playwright-core/.test(rel.replaceAll('\\', '/'))) continue; const t = fs.readFileSync(r, 'utf8'); for (const re of PROHIBIDO) { const m = re.exec(t); if (m) mal.push(`${rel}:${t.slice(0, m.index).split('\n').length}: ${t.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, ' ')}`); } } return mal; };
 function codigo() {
-  fs.rmSync(CODIGO, { recursive: true, force: true });
-  for (const f of archivos(RAIZ, 'app', 'instalador', 'web')) copia(path.join(RAIZ, f), path.join(CODIGO, f));
-  for (const f of archivos(BEAGU)) if (!NO_BEAGU.test(f)) copia(path.join(BEAGU, f), path.join(CODIGO, 'beagu', 'app', f));
-  for (const [de, a] of [['textos/LEEME.md', 'README.md'], ['textos/CONTRIBUIR.md', 'CONTRIBUIR.md'], ['licencias/agpl.txt', 'LICENSE'], ['textos/LICENCIAS.md', 'LICENCIAS.md']]) copia(path.join(AQUI, de), path.join(CODIGO, a));
-  fs.writeFileSync(path.join(CODIGO, '.gitignore'), ['node_modules/', 'dist/', 'dist-*/', 'test-results/', '/datos/', '/node/', '/instalador/salida/', ...['medios', 'biblioteca', 'copias', 'inbox', 'exportados', 'herramientas', 'revision'].map(d => `/beagu/app/${d}/`), '/beagu/app/ajustes.json', '/beagu/app/musica/*', '!/beagu/app/musica/LEEME.txt', ''].join('\n'));
+  const lista = archivos(RAIZ); fs.rmSync(CODIGO, { recursive: true, force: true }); for (const f of lista) copia(path.join(RAIZ, f), path.join(CODIGO, f));
   const mal = revisa(CODIGO); if (mal.length) { console.error('Hay algo personal en el código:\n  ' + mal.join('\n  ')); process.exit(1); }
 }
 
@@ -38,7 +32,7 @@ function codigo() {
 function carga() {
   fs.rmSync(CARGA, { recursive: true, force: true }); const de = path.join(CODIGO, 'app'), beagu = path.join(CODIGO, 'beagu', 'app'), en = path.join(CARGA, 'beagu', 'app');
   for (const f of ['servidor.mjs', 'vortex.mjs', 'package.json', 'servidor', 'comun', 'recetas']) copia(path.join(de, f), path.join(CARGA, 'app', f)); copia(path.join(APP, 'dist'), path.join(CARGA, 'app', 'dist'));
-  for (const f of ['servidor.mjs', 'package.json', 'index.html', 'servidor', 'conector', 'docs', 'src', 'musica']) copia(path.join(beagu, f), path.join(en, f)); copia(path.join(BEAGU, 'dist'), path.join(en, 'dist'));
+  for (const f of ['servidor.mjs', 'package.json', 'index.html', 'servidor', 'conector', 'docs', 'src', 'musica', 'scripts']) copia(path.join(beagu, f), path.join(en, f)); copia(path.join(BEAGU, 'dist'), path.join(en, 'dist'));
   copia(path.join(BEAGU, 'node_modules', 'playwright-core'), path.join(en, 'node_modules', 'playwright-core')); // pinta los rótulos con el navegador del ordenador
   copia(path.join(BEAGU, 'herramientas', 'deteccion', 'face_detection_yunet_2023mar.onnx'), path.join(en, 'herramientas', 'deteccion', 'face_detection_yunet_2023mar.onnx'));
   copia(process.execPath, path.join(CARGA, 'node', 'node.exe')); copia(path.join(AQUI, 'licencias'), path.join(CARGA, 'licencias')); copia(path.join(CODIGO, 'LICENSE'), path.join(CARGA, 'LICENSE.txt')); copia(path.join(CODIGO, 'LICENCIAS.md'), path.join(CARGA, 'LICENCIAS.md'));
@@ -59,9 +53,10 @@ function instalador() {
 }
 
 /* ---------- la página de descarga ---------- */
-/** web/ con el enlace a GitHub puesto. --web=dirección: para que salga la imagen al compartir el enlace, que tiene que ir entera */
+/** web/ con el enlace a GitHub puesto: el de este repositorio, o el que diga --repo. --web=dirección: para que salga la imagen al compartir el enlace, que tiene que ir entera */
+const origen = () => { try { return /github\.com[/:]([^/]+\/[^/]+?)(\.git)?\s*$/.exec(corre('git', ['-C', RAIZ, 'remote', 'get-url', 'origin'], { stdio: ['ignore', 'pipe', 'ignore'] }))?.[1]; } catch { return null; } };
 function web() {
-  const dame = k => [...O].find(x => x.startsWith(k))?.slice(k.length).replace(/\/$/, ''), repo = dame('--repo='), sitio = dame('--web='), en = path.join(SALIDA, 'web'); if (!repo) return di('sin --repo=quien/nombre no se hace la página');
+  const dame = k => [...O].find(x => x.startsWith(k))?.slice(k.length).replace(/\/$/, ''), repo = dame('--repo=') || origen(), sitio = dame('--web='), en = path.join(SALIDA, 'web'); if (!repo) return di('sin repositorio en GitHub no se hace la página: dilo con --repo=quien/nombre');
   fs.rmSync(en, { recursive: true, force: true }); copia(path.join(RAIZ, 'web'), en); let t = fs.readFileSync(path.join(en, 'index.html'), 'utf8').replaceAll('{{codigo}}', `https://github.com/${repo}`);
   if (sitio) t = t.replace('content="img/portada.png"', `content="${sitio}/img/portada.png"`).replace('<meta property="og:title"', `<link rel="canonical" href="${sitio}/">\n<meta property="og:url" content="${sitio}/">\n<meta property="og:title"`);
   fs.writeFileSync(path.join(en, 'index.html'), t); di('página en ' + path.relative(RAIZ, en));
@@ -69,6 +64,7 @@ function web() {
 
 fs.mkdirSync(SALIDA, { recursive: true });
 if (O.has('--solo-web')) { web(); process.exit(0); }
+if (O.has('--solo-revisar')) { codigo(); di('revisado: nada personal'); process.exit(0); }
 if (!O.has('--sin-compilar')) { const vite = d => corre(process.execPath, [path.join(d, 'node_modules', 'vite', 'bin', 'vite.js'), 'build', '--logLevel', 'error'], { cwd: d }); vite(APP); vite(BEAGU); di('compilado'); }
-codigo(); di('código limpio en ' + path.relative(RAIZ, CODIGO)); if (O.has('--solo-codigo')) process.exit(0);
+codigo(); di('código limpio en ' + path.relative(RAIZ, CODIGO));
 carga(); di('carpeta de instalación'); di('instalador de ' + instalador()); web();

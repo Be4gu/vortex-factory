@@ -1,4 +1,4 @@
-// Los vídeos montados: un short o un vídeo largo editado por detrás a partir de un resultado aprobado (.scratch/beagu/montados.md).
+// Los vídeos montados: un short o un vídeo largo editado por detrás a partir de un resultado aprobado.
 // Claude propone los trozos, Beagu Studio pone los segundos exactos y monta los shorts, y ffmpeg monta el borrador de los largos.
 // Todo se queda en datos/<canal>/montados/<tarjeta>/ hasta que el usuario pulsa «Exportar».
 import fs from 'node:fs';

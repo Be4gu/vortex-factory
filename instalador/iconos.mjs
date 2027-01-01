@@ -7,7 +7,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
-import { dondeBeagu } from '../app/servidor/beagu.mjs';
 
 const AQUI = import.meta.dirname, APP = path.join(AQUI, '..', 'app'), { chromium } = createRequire(path.join(APP, 'package.json'))('@playwright/test'), lee = f => fs.readFileSync(path.join(AQUI, 'logo', f), 'utf8');
 const b = await chromium.launch(), p = await b.newPage({ deviceScaleFactor: 1 });
@@ -24,7 +23,7 @@ const l = []; for (const n of [16, 20, 24, 32, 40, 48, 64, 128, 256]) l.push(awa
 const datos = l.map(i => (i.n === 256 ? i.png : bmp(i))), cab = Buffer.alloc(6 + 16 * l.length); cab.writeUInt16LE(1, 2); cab.writeUInt16LE(l.length, 4); let en = cab.length;
 l.forEach((i, k) => { const o = 6 + 16 * k; cab[o] = cab[o + 1] = i.n % 256; cab.writeUInt16LE(1, o + 4); cab.writeUInt16LE(32, o + 6); cab.writeUInt32LE(datos[k].length, o + 8); cab.writeUInt32LE(en, o + 12); en += datos[k].length; });
 const ico = Buffer.concat([cab, ...datos]);
-const BEAGU = path.join(dondeBeagu(), 'public'), WEB = path.join(AQUI, '..', 'web', 'img'), deja = (d, f, x) => fs.writeFileSync(path.join(d, f), x);
+const BEAGU = path.join(AQUI, '..', 'beagu', 'app', 'public'), WEB = path.join(AQUI, '..', 'web', 'img'), deja = (d, f, x) => fs.writeFileSync(path.join(d, f), x);
 for (const d of [path.join(APP, 'public'), BEAGU]) { deja(d, 'icono.ico', ico); deja(d, 'icono.png', grande.png); }
 // el navegador recuerda durante días el icono de la ventana por su dirección: con la huella del dibujo en ella, un logo nuevo se ve a la primera
 const huella = createHash('sha256').update(ico).digest('hex').slice(0, 8);

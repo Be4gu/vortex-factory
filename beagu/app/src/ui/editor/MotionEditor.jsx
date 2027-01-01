@@ -896,7 +896,7 @@ class MotionEditor extends EditorBase {
     const from = tramo ? tramo.desde : layer ? layer.from || 0 : 0, len = tramo ? tramo.dur : layer ? layer.end - layer.start : m.dur || Math.max(1, d.dur - this.T.t), at = layer ? layer.start : this.T.t;
     const srv = await servidorNode();
     if (!srv) return;
-    if (!srv.whisper || !srv.whisper.listo) { toast(`Falta la transcripción (Whisper). Prepáralo en Pizarra › Ajustes › Programas que usa, o ejecuta «instalar-whisper.ps1» en la carpeta de la app.`, 10000); return; }
+    if (!srv.whisper || !srv.whisper.listo) { toast(`Falta la transcripción (Whisper). Prepáralo en Pizarra › Ajustes › Programas que usa.`, 10000); return; }
     const hasta = m.dur ? Math.min(m.dur, from + len) : from + len;
     const ctl = new AbortController();
     this.transc = { name: m.name, p: 0, msg: 'Preparando…', ctl, ...(etiqueta ? { etiqueta } : {}) };

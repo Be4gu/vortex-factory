@@ -6,7 +6,7 @@ import { LOCAL } from './export.js';
 
 /* ---------- lista de proyectos para el conector de Claude ----------
    El conector no puede leer la base de datos del navegador: la app le deja la lista en inbox/proyectos.json
-   (servidor.ps1 acepta escribir solo ese archivo). Así Claude puede listar las animaciones y miniaturas.
+. Así Claude puede listar las animaciones y miniaturas.
    Solo en la versión del ordenador; si el servidor no lo admite (pruebas, desarrollo) no pasa nada. */
 let timer = 0;
 /* N.5: la lista vive en memoria (id -> entrada): al guardar un proyecto solo se rehace SU entrada y no se relee ninguno más; se lee todo una sola vez

@@ -1,0 +1,22 @@
+name: Tengo una idea
+description: Algo que te gustaría que hiciera la app
+labels: [enhancement]
+body:
+  - type: textarea
+    id: para
+    attributes:
+      label: ¿Qué quieres conseguir?
+      description: Cuenta el problema antes que la solución. Por ejemplo, «pierdo media hora buscando la música de cada vídeo».
+    validations:
+      required: true
+  - type: textarea
+    id: como
+    attributes:
+      label: ¿Cómo te lo imaginas? (opcional)
+      description: Vale un dibujo o una captura de otra app que lo haga bien.
+  - type: checkboxes
+    id: ayuda
+    attributes:
+      label: ¿Te animas a hacerlo?
+      options:
+        - label: Sí, o al menos a probarlo cuando esté

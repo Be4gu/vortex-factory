@@ -1,0 +1,185 @@
+{
+  "manifest_version": "0.2",
+  "name": "beagu-studio",
+  "display_name": "Beagu Studio",
+  "version": "3.25.0",
+  "description": "Crea animaciones, miniaturas y elementos reutilizables dentro de Beagu Studio desde Claude, saca shorts verticales del vídeo final con ffmpeg y transcribe vídeos con Whisper.",
+  "long_description": "Conecta Claude con Beagu Studio, la app de miniaturas y motion graphics. Claude puede crear animaciones (incluidas líneas de tiempo con horas) y miniaturas que aparecen solas en la app, listas para retocar y exportar a DaVinci Resolve. También puede crear elementos que se guardan en la biblioteca de la app (formas que se dibujan a mano, iconos y grupos de capas) para usarlos después, tanto Claude como tú desde los menús. Claude puede ver una imagen de lo que hace antes de guardarlo. Con ffmpeg instalado, Claude también saca shorts del vídeo final: elige el trozo, decide el encuadre de cada plano (con fondo desenfocado cuando algo no cabe en vertical) y deja en Vídeos\\Shorts un MP4 de 1080×1920 con subtítulos palabra a palabra y un .txt con el título, la descripción y los hashtags. Con Whisper instalado en la app, Claude también transcribe vídeos y audios en tu ordenador, sin internet, con el segundo de cada palabra, y los subtítulos de los shorts salen exactos, ajustados a la voz y sin frases en los silencios. En las animaciones, los subtítulos van en una sola capa (tipo subtitulos). Las transcripciones se guardan y se comparten con la app (panel Medios), y Claude puede subtitular una pista del montaje siguiendo sus cortes, buscar una frase en todas las transcripciones, y dejar listos para YouTube los capítulos, títulos, descripción y subtítulos (también traducidos).",
+  "author": {
+    "name": "Vortex Factory"
+  },
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "guia_beagu_studio",
+      "description": "Formato de escenas, animaciones, fuentes, iconos, estilo del canal y elementos de la biblioteca."
+    },
+    {
+      "name": "crear_animacion",
+      "description": "Crea una animación 1920×1080 en Motion · Lienzo libre."
+    },
+    {
+      "name": "crear_miniatura",
+      "description": "Crea una miniatura 1280×720 en Miniaturas."
+    },
+    {
+      "name": "exportar_miniatura",
+      "description": "Deja el JPG final (1280×720, menos de 2 MB) de una miniatura y de sus variantes A/B/C en una carpeta, sin abrir la app."
+    },
+    {
+      "name": "editar_animacion",
+      "description": "Cambia solo lo indicado de una animación o miniatura creada por Claude."
+    },
+    {
+      "name": "subtitular_pista",
+      "description": "Subtítulos de una pista del montaje: una capa que sigue los cortes, desde las transcripciones guardadas de los medios originales."
+    },
+    {
+      "name": "crear_elemento",
+      "description": "Guarda en la biblioteca una forma (una sola capa que se dibuja a mano), un icono o un grupo de capas."
+    },
+    {
+      "name": "ver_escena",
+      "description": "Devuelve una imagen de una escena o de un elemento, pintada con el motor de la app."
+    },
+    {
+      "name": "listar_proyectos",
+      "description": "Lista las animaciones y miniaturas de la app."
+    },
+    {
+      "name": "leer_proyecto",
+      "description": "Lee cualquier proyecto (también los hechos a mano): sus capas y el documento compacto, de la última copia de seguridad."
+    },
+    {
+      "name": "ver_proyecto",
+      "description": "Imagen de cualquier proyecto de la app, pintada con su motor a partir de la última copia de seguridad."
+    },
+    {
+      "name": "explorar_videos",
+      "description": "Lista los vídeos de las carpetas configuradas: duración, resolución, HDR y si ya están transcritos. Solo lectura."
+    },
+    {
+      "name": "ordenar_carpetas",
+      "description": "Ordena animaciones y miniaturas en carpetas de la galería (solo cambia la carpeta)."
+    },
+    {
+      "name": "borrar_proyecto",
+      "description": "Borra una animación o miniatura creada por Claude."
+    },
+    {
+      "name": "listar_elementos",
+      "description": "Lista los elementos de la biblioteca y cómo usarlos."
+    },
+    {
+      "name": "analizar_video",
+      "description": "Datos, cambios de plano, fotogramas y transcripción de un vídeo, para elegir el trozo de un short."
+    },
+    {
+      "name": "transcribir_medio",
+      "description": "Transcribe con Whisper (en el ordenador, sin internet) un vídeo o audio: frases y palabras con su segundo (con modelo rapido, un borrador con el modelo turbo)."
+    },
+    {
+      "name": "buscar_en_transcripciones",
+      "description": "Busca una frase en todas las transcripciones guardadas y da el vídeo, el minuto y el contexto."
+    },
+    {
+      "name": "guardar_publicacion",
+      "description": "Guarda en un .txt los capítulos, 3 títulos, la descripción, las etiquetas y el comentario fijado de un vídeo, comprobando las reglas de YouTube."
+    },
+    {
+      "name": "guardar_srt",
+      "description": "Exporta el .srt de un vídeo con las reglas de YouTube y, si Claude las redacta, sus traducciones con los mismos tiempos."
+    },
+    {
+      "name": "ver_short",
+      "description": "Imagen de cómo quedará un short, con las zonas que tapa la interfaz de Shorts."
+    },
+    {
+      "name": "montar_short",
+      "description": "Hace el short en MP4 1080×1920 con subtítulos y su texto de publicación en Vídeos\\Shorts."
+    },
+    {
+      "name": "crear_short_proyecto",
+      "description": "Deja el short como proyecto editable 9:16 en Beagu Studio (clips, rótulos y subtítulos), en vez de un MP4."
+    },
+    {
+      "name": "sacar_fotogramas",
+      "description": "Saca de un vídeo los mejores fotogramas para una miniatura (nitidez y exposición, sin movidos) y los deja como PNG para ponerlos como foto real."
+    },
+    {
+      "name": "leer_gpx",
+      "description": "Lee una ruta GPS (.gpx o .tcx) y da distancia, desnivel, altitud, tiempos y ritmo. La capa {type: ruta, gpx} la anima."
+    },
+    {
+      "name": "borrar_elemento",
+      "description": "Quita un elemento de la biblioteca."
+    },
+    {
+      "name": "kit_de_marca",
+      "description": "Colores, tipografías, usuario y piezas (con tamaños) de los kits de marca: el principal (por defecto) y burbujas. Solo lectura."
+    },
+    {
+      "name": "km_altitud",
+      "description": "Cruza la hora de cada clip con el GPX de la ruta y da el km y la altitud donde se grabó (tarjeta «km · altitud»)."
+    },
+    {
+      "name": "carpeta_video",
+      "description": "Carpeta por vídeo en D:\\Canal: listar, crear, activar. Shorts, miniaturas, publicación, .srt y pre-montaje se guardan en la subcarpeta del vídeo activo."
+    },
+    {
+      "name": "limpiar_tomas",
+      "description": "Detecta tomas falsas y muletillas de un bruto transcrito y lista lo que se quita y lo que se queda."
+    },
+    {
+      "name": "exportar_animacion",
+      "description": "Deja las animaciones listas para DaVinci sin abrir la app: un MOV con transparencia por rótulo (ProRes 4444, 1440p, 29,97 fps) en la carpeta de overlays del vídeo."
+    },
+    {
+      "name": "transcribir_carpeta",
+      "description": "Transcribe con Whisper todos los vídeos de una carpeta de brutos (cola y progreso) y deja un guion del día en .md con los tiempos de cada clip."
+    },
+    {
+      "name": "separar_brutos",
+      "description": "Separa los brutos de una salida en planos por grupos: hablando a cámara, voz sobre paisaje, plano fijo, en movimiento o sin hablar"
+    },
+    {
+      "name": "leer_brutos",
+      "description": "Lee los planos separados: lo que se dice en cada uno, los favoritos y una hoja con sus miniaturas"
+    },
+    {
+      "name": "guion_de_montaje",
+      "description": "Propone tres ganchos y el guion de montaje con frases reales, con sus segundos exactos y avisos"
+    },
+    {
+      "name": "revisar_video",
+      "description": "Revisa un vídeo terminado antes de publicarlo: arranque, huecos en negro, rótulos, sonido, privacidad y final, con el minuto de cada aviso"
+    }
+  ],
+  "keywords": [
+    "motion graphics",
+    "miniaturas",
+    "youtube",
+    "davinci",
+    "shorts"
+  ],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": [
+      "win32",
+      "darwin"
+    ],
+    "runtimes": {
+      "node": ">=16.0.0"
+    }
+  }
+}

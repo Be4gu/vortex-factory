@@ -1,9 +1,8 @@
 // Beagu Studio - servidor local en Node (solo escucha en este ordenador).
-// Hace lo mismo que servidor.ps1 (sirve dist/, inbox/ y biblioteca/, y guarda inbox/proyectos.json) y además:
+// Sirve dist/, inbox/ y biblioteca/, guarda inbox/proyectos.json y además:
 //  - guarda los vídeos y audios importados en medios/ y convierte con ffmpeg lo que el navegador no abre (.mov HEVC del iPhone);
 //  - (H.2) transcribe con Whisper.
 // Lo normal es que vaya dentro de Vortex Factory, junto a la pizarra (app/vortex.mjs de Content Factory): entonces BEAGU_VORTEX lleva la versión y aquí no se escucha en ningún puerto.
-// Si Node no está o este servidor falla al arrancar, iniciar.cmd arranca servidor.ps1 como siempre.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';

@@ -1,4 +1,4 @@
-// Lo que Beagu Studio sabe de cada vídeo: qué se ha grabado, su guion de montaje y la revisión del final (docs/adr/0003).
+// Lo que Beagu Studio sabe de cada vídeo: qué se ha grabado, su guion de montaje y la revisión del final.
 // Lo lee con el propio código de Beagu Studio, sin que esté abierto, en un programa aparte y con tiempo límite.
 // Lo único que escribe allí es el guion de montaje, y solo cuando el usuario lo pide. Si Beagu Studio no está o falla, la pizarra sigue igual.
 import crypto from 'node:crypto';

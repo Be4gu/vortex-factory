@@ -2,7 +2,7 @@
 /* Dónde hay voz de verdad en un bruto, para que ningún corte caiga a mitad de palabra.
    Los segundos de cada palabra los pone Whisper y se equivoca en una o dos décimas: al aire libre la última sílaba se dice floja y queda por debajo del viento
    (refinarVoz la recorta), y a veces cuelga la primera palabra de una frase del final de la anterior («qué barbaridad. ¿Nosotras» … «tenemos»: la segunda se dice
-   dos segundos después). Aquí se pasa el detector de voz (Silero, el que ya instala instalar-whisper.ps1) por el bruto entero, sin recortar nada:
+   dos segundos después). Aquí se pasa el detector de voz (Silero, el que se baja con Whisper) por el bruto entero, sin recortar nada:
    - `asegurar` lo escucha una vez (menos de medio segundo por vídeo) y lo guarda en medios/voz/; `leer` lo lee, o null si no se ha escuchado.
    - `repara` pone las palabras en su sitio y `afina` lleva cada corte de una frase a un silencio.
    Sin el detector, o si no se ha escuchado, todo sigue como antes. Es la misma lógica que app/servidor/voz.mjs de la pizarra: si cambia aquí, cámbiala allí.

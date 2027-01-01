@@ -1,5 +1,5 @@
 // Los datos propios de cada pizarra: dónde está cada tarjeta, las flechas, los encargos y lo aprobado.
-// El contenido de las notas no se guarda aquí: vive en Obsidian (docs/adr/0002).
+// El contenido de las notas no se guarda aquí: vive en Obsidian.
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { Fallo, escribir } from './notas.mjs';

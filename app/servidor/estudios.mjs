@@ -1,4 +1,4 @@
-// Aprender de vídeos de YouTube de otros: se bajan a baja calidad, se miden, Claude los mira y queda un informe (.scratch/estudios/spec.md).
+// Aprender de vídeos de YouTube de otros: se bajan a baja calidad, se miden, Claude los mira y queda un informe.
 // Cada vídeo se borra en cuanto Claude lo ha visto, y también si se para o si falla. Lo aprobado lo usan los guiones y los montajes.
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';

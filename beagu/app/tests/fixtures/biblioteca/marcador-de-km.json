@@ -1,0 +1,43 @@
+{
+ "id": "marcador-de-km",
+ "tipo": "grupo",
+ "nombre": "Marcador de km",
+ "descripcion": "Distancia recorrida con icono de bota",
+ "actualizado": "2026-10-25T12:00:00.000Z",
+ "para": "ambos",
+ "capas": [
+  {
+   "type": "shape",
+   "shape": "badge",
+   "x": 960,
+   "y": 900,
+   "w": 560,
+   "h": 110,
+   "fill": "#1F7A4D",
+   "start": 0,
+   "inAnim": "left"
+  },
+  {
+   "type": "sticker",
+   "icon": "tienda-de-campana",
+   "fill": "#FFB020",
+   "x": 740,
+   "y": 900,
+   "size": 130,
+   "start": 0.2,
+   "inAnim": "pop"
+  },
+  {
+   "type": "text",
+   "text": "+#",
+   "counter": true,
+   "cfrom": 0,
+   "cto": 12,
+   "x": 1000,
+   "y": 900,
+   "size": 90,
+   "start": 0.3,
+   "end": 4
+  }
+ ]
+}

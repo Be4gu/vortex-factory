@@ -1,17 +1,25 @@
+# lo que se instala o se compila
 node_modules/
 dist/
 dist-*/
 test-results/
-/datos/
+playwright-report/
 /node/
 /instalador/salida/
+# lo de quien usa la app: nunca se sube
+/datos/
 /beagu/app/medios/
 /beagu/app/biblioteca/
 /beagu/app/copias/
 /beagu/app/inbox/
 /beagu/app/exportados/
-/beagu/app/herramientas/
 /beagu/app/revision/
 /beagu/app/ajustes.json
 /beagu/app/musica/*
 !/beagu/app/musica/LEEME.txt
+# los programas que baja la app, menos el modelo que encuentra caras, que va en el instalador
+/beagu/app/herramientas/*
+!/beagu/app/herramientas/deteccion/
+/beagu/app/herramientas/deteccion/*
+!/beagu/app/herramientas/deteccion/face_detection_yunet_2023mar.onnx
+/beagu/app/conector/*.mcpb
